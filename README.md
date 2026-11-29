@@ -4,13 +4,13 @@
 Aplicación web de gestión, planificación, control de riesgos/NIST y generación automática de documento técnico en PDF para la Evaluación 4 de la asignatura T13062 (Inacap Sede La Serena), asociada al identificador `NN = 07`.
 
 ## Autor
-- **Estudiante:** [Tu Nombre Completo]
+- **Estudiante:** Alexis Fernando Casanova Muñoz
 - **Número de lista (NN):** 07
 - **Asignatura:** T13062 — Infraestructura Cloud y Redes
 
 ## URL Publicada
 - **Cloudflare Pages:** https://ti3062-07.pages.dev
-- **Repositorio GitHub:** https://github.com/TU_USUARIO/ti3062-07
+- **Repositorio GitHub:** https://github.com/LelouchViChile/ti3062-07
 
 ## Instrucciones de uso
 1. Abre `https://ti3062-07.pages.dev` (o abre `index.html` mediante un servidor local).
