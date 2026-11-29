@@ -1,0 +1,47 @@
+{
+  "proyecto": {
+    "codigo": "ti3062-07",
+    "asignatura": "T13062",
+    "institucion": "INACAP Sede La Serena",
+    "nn": "07",
+    "estudiante": "Alexis Fernando Casanova Muñoz",
+    "instancias": {
+      "web": "web-07",
+      "bd": "bd-07",
+      "base_datos": "ti3062_07"
+    },
+    "url_publicada": "https://ti3062-07.pages.dev",
+    "repositorio": "https://github.com/LelouchViChile/ti3062-07"
+  },
+  "tareas": [
+    {
+      "id": "T-01",
+      "modulo": "app-incidentes-07",
+      "titulo": "Definir migraciones y modelos Eloquent (areas e incidentes)",
+      "estado": "completado",
+      "detalle": "Tablas areas e incidentes relacionadas mediante clave foránea area_id -> areas.id, modelos Area e Incidente con hasMany/belongsTo y $fillable."
+    },
+    {
+      "id": "T-02",
+      "modulo": "app-incidentes-07",
+      "titulo": "Implementar controlador, rutas y vista Blade",
+      "estado": "completado",
+      "detalle": "Rutas GET / y POST /incidentes en IncidenteController con validación y consultas reales a BD; vista resources/views/incidentes/index.blade.php."
+    },
+    {
+      "id": "T-03",
+      "modulo": "app-incidentes-07",
+      "titulo": "Configurar plantilla .env.example y exclusión en .gitignore",
+      "estado": "completado",
+      "detalle": "Plantilla configurada para DB_DATABASE=ti3062_07 en bd-07 con usuario exclusivo app_ti3062_07 sin secretos ni credenciales reales."
+    }
+  ],
+  "bitacora": [
+    {
+      "fecha": "2026-11-29",
+      "autor": "Alexis Fernando Casanova Muñoz",
+      "evento": "Preparación base de aplicación Laravel app-incidentes-07",
+      "descripcion": "Se crearon migraciones para las tablas relacionadas areas e incidentes, modelos Eloquent con relaciones y $fillable, controlador con validación y consultas reales a BD, vista Blade, .env.example para ti3062_07 con usuario exclusivo y .gitignore protegiendo .env."
+    }
+  ]
+}
