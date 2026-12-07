@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ti3062-07 — Sistema Web de Gestión y Generador de Informe Técnico</title>
+  <meta name="description" content="Sistema web de gestión, planificación, análisis cloud, controles NIST y generación dinámica de PDF para la Evaluación 4 de TI3062 (INACAP Sede La Serena, NN=07)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">07</div>
+          <div>
+            <div class="brand-title">ti3062-07</div>
+            <div class="brand-sub">INACAP La Serena · Eval 4</div>
+          </div>
+        </div>
+        <button class="icon-btn mobile-only" id="btn-close-sidebar" aria-label="Cerrar menú">✕</button>
+      </div>
+
+      <div class="sidebar-chip">
+        <span class="dot-live"></span>
+        <span>VPC-07 · web-07 → bd-07</span>
+      </div>
+
+      <nav class="nav-list" aria-label="Módulos del sistema">
+        <button class="nav-item active" data-target="resumen">
+          <span class="nav-ico">📊</span>
+          <span>Panel de Resumen</span>
+          <span class="nav-badge" id="badge-avance">0%</span>
+        </button>
+        <button class="nav-item" data-target="planificacion">
+          <span class="nav-ico">🗓️</span>
+          <span>Planificación</span>
+          <span class="nav-badge" id="badge-tareas">0</span>
+        </button>
+        <button class="nav-item" data-target="problematica">
+          <span class="nav-ico">🧩</span>
+          <span>Problemática y Req.</span>
+          <span class="nav-badge" id="badge-req">0</span>
+        </button>
+        <button class="nav-item" data-target="cloud">
+          <span class="nav-ico">☁️</span>
+          <span>Análisis Cloud</span>
+          <span class="nav-badge" id="badge-cloud">0</span>
+        </button>
+        <button class="nav-item" data-target="nist">
+          <span class="nav-ico">🛡️</span>
+          <span>Controles NIST</span>
+          <span class="nav-badge" id="badge-nist">0</span>
+        </button>
+        <button class="nav-item" data-target="bitacora">
+          <span class="nav-ico">📓</span>
+          <span>Bitácora e Impl.</span>
+          <span class="nav-badge" id="badge-bitacora">0</span>
+        </button>
+        <button class="nav-item" data-target="validacion">
+          <span class="nav-ico">🧪</span>
+          <span>Validación y Cierre</span>
+          <span class="nav-badge" id="badge-pruebas">0/0</span>
+        </button>
+        <button class="nav-item" data-target="documento">
+          <span class="nav-ico">📄</span>
+          <span>Documento PDF</span>
+          <span class="nav-badge">0–7</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="student-card">
+          <div class="student-name" id="sidebar-student">Alexis F. Casanova</div>
+          <div class="student-meta">TI3062 · NN = 07 · Cloudflare Pages</div>
+        </div>
+        <button class="btn btn-ghost btn-sm full-w" id="btn-theme" type="button">
+          🌓 Cambiar tema
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="btn-open-sidebar" aria-label="Abrir menú">☰</button>
+          <div>
+            <h1 class="page-title" id="topbar-title">Panel de Resumen</h1>
+            <p class="page-subtitle" id="topbar-subtitle">Indicadores calculados automáticamente y topología segura VPC-07 (NN = 07)</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="save-pill" id="save-indicator" title="Estado de persistencia en localStorage">● Sincronizado</span>
+          <button class="btn btn-secondary btn-sm" id="btn-reset-repo" type="button" title="Recargar /data/proyecto-07.json">↻ Repo</button>
+          <button class="btn btn-secondary btn-sm" id="btn-import-json" type="button">⬆ Importar JSON</button>
+          <button class="btn btn-secondary btn-sm" id="btn-export-json" type="button">⬇ Exportar JSON</button>
+          <button class="btn btn-primary btn-sm" id="btn-generate-pdf-top" type="button">📄 Generar PDF</button>
+          <input type="file" id="input-import-json" accept="application/json,.json" hidden />
+        </div>
+      </header>
+
+      <main class="content" id="main-content">
+        <section class="view active" id="view-resumen"></section>
+        <section class="view" id="view-planificacion"></section>
+        <section class="view" id="view-problematica"></section>
+        <section class="view" id="view-cloud"></section>
+        <section class="view" id="view-nist"></section>
+        <section class="view" id="view-bitacora"></section>
+        <section class="view" id="view-validacion"></section>
+        <section class="view" id="view-documento"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title">Editar</h2>
+        <button class="icon-btn" id="modal-close" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="modal-form">
+        <div class="modal-body" id="modal-body"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="modal-cancel">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="modal-submit">Guardar cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- jsPDF & AutoTable CDN (fallback a impresión nativa si offline) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <script src="./src/js/pdf.js"></script>
+  <script src="./src/js/app.js"></script>
+</body>
+</html>
