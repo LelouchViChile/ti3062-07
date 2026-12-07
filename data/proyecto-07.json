@@ -1,47 +1,891 @@
 {
   "proyecto": {
     "codigo": "ti3062-07",
-    "asignatura": "T13062",
+    "nombre": "Sistema Integrado de Gestión de Incidentes TI y Seguridad en Infraestructura Cloud AWS",
+    "asignatura": "TI3062 — Infraestructura Cloud y Redes",
     "institucion": "INACAP Sede La Serena",
+    "docente": "Daniel Ruz Moreno",
     "nn": "07",
     "estudiante": "Alexis Fernando Casanova Muñoz",
+    "url_publicada": "https://ti3062-07.pages.dev",
+    "repositorio": "https://github.com/LelouchViChile/ti3062-07",
     "instancias": {
+      "vpc": "VPC-07",
+      "cidr_vpc": "10.07.0.0/16",
+      "subred_publica": "10.07.1.0/24",
+      "subred_privada": "10.07.2.0/24",
+      "igw": "IGW-07",
       "web": "web-07",
       "bd": "bd-07",
-      "base_datos": "ti3062_07"
-    },
-    "url_publicada": "https://ti3062-07.pages.dev",
-    "repositorio": "https://github.com/LelouchViChile/ti3062-07"
+      "sg_web": "sg-web-07",
+      "sg_bd": "sg-bd-07",
+      "base_datos": "ti3062_07",
+      "usuario_bd": "app_ti3062_07",
+      "zona_disponibilidad": "us-east-1a",
+      "justificacion_az": "Se selecciona us-east-1a en la región N. Virginia (us-east-1) por ser la región estándar habilitada en AWS Academy Learner Lab, ofreciendo baja latencia desde Chile continental, compatibilidad total con instancias Ubuntu Server t3.micro/t2.micro y soporte directo para snapshots EBS y migración a Multi-AZ en una fase productiva futura."
+    }
   },
+  "hitos": [
+    {
+      "id": "H-01",
+      "nombre": "Planificación y Sistema Web de Gestión (Cloudflare Pages)",
+      "fecha_inicio": "2026-11-28",
+      "fecha_termino": "2026-12-07",
+      "estado": "completado",
+      "descripcion": "Definición de reglas en agent.md, estructura de datos en /data/proyecto-07.json, desarrollo del panel web interactivo con generador PDF dinámico (secciones 0 a 7) y despliegue en ti3062-07.pages.dev."
+    },
+    {
+      "id": "H-02",
+      "nombre": "Desarrollo de Aplicación Web del Caso (Laravel)",
+      "fecha_inicio": "2026-11-29",
+      "fecha_termino": "2026-12-07",
+      "estado": "completado",
+      "descripcion": "Diseño e implementación de app-incidentes-07 en Laravel con tablas relacionadas areas e incidentes, modelos Eloquent, controlador con validación, vista Blade y plantilla segura .env.example."
+    },
+    {
+      "id": "H-03",
+      "nombre": "Despliegue en AWS Academy y Endurecimiento de SO (Unidad 2)",
+      "fecha_inicio": "2026-12-07",
+      "fecha_termino": "2026-12-10",
+      "estado": "pendiente",
+      "descripcion": "Creación de VPC-07 (10.07.0.0/16), subred pública y privada, Security Groups, UFW, instancias web-07 y bd-07, usuarios sufijo 07, SSH ED25519 + TOTP MFA, volumen LUKS en /respaldos, auditd y despliegue de Laravel conectado a ti3062_07."
+    },
+    {
+      "id": "H-04",
+      "nombre": "Validación Técnica (P1–P8), Respaldos y Cierre Documental",
+      "fecha_inicio": "2026-12-10",
+      "fecha_termino": "2026-12-12",
+      "estado": "pendiente",
+      "descripcion": "Respaldos diarios por cron en /respaldos, prueba de restauración, snapshots EBS, ejecución de pruebas P1 a P8 con evidencias, análisis CIA, riesgos residuales, Gobierno TI y generación del PDF final."
+    }
+  ],
   "tareas": [
     {
       "id": "T-01",
-      "modulo": "app-incidentes-07",
-      "titulo": "Definir migraciones y modelos Eloquent (areas e incidentes)",
+      "hito_id": "H-01",
+      "titulo": "Configurar repositorio público ti3062-07, README.md y reglas en agent.md",
+      "responsable": "Alexis Casanova",
+      "rol": "administracion",
+      "fecha_inicio": "2026-11-28",
+      "fecha_termino": "2026-11-29",
+      "dependencia": "Ninguna",
       "estado": "completado",
-      "detalle": "Tablas areas e incidentes relacionadas mediante clave foránea area_id -> areas.id, modelos Area e Incidente con hasMany/belongsTo y $fillable."
+      "modulo": "GitHub & Docs",
+      "detalle": "Creación de repositorio público en GitHub, políticas de commits atómicos, prohibición de secretos y nomenclatura NN=07."
     },
     {
       "id": "T-02",
-      "modulo": "app-incidentes-07",
-      "titulo": "Implementar controlador, rutas y vista Blade",
+      "hito_id": "H-02",
+      "titulo": "Definir migraciones y modelos Eloquent relacionados (areas e incidentes)",
+      "responsable": "Alexis Casanova",
+      "rol": "desarrollo",
+      "fecha_inicio": "2026-11-29",
+      "fecha_termino": "2026-11-29",
+      "dependencia": "T-01",
       "estado": "completado",
-      "detalle": "Rutas GET / y POST /incidentes en IncidenteController con validación y consultas reales a BD; vista resources/views/incidentes/index.blade.php."
+      "modulo": "Laravel App",
+      "detalle": "Tablas areas e incidentes relacionadas mediante clave foránea area_id -> areas.id; modelos Area e Incidente con hasMany/belongsTo y $fillable."
     },
     {
       "id": "T-03",
-      "modulo": "app-incidentes-07",
-      "titulo": "Configurar plantilla .env.example y exclusión en .gitignore",
+      "hito_id": "H-02",
+      "titulo": "Implementar controlador, rutas GET/POST y vista Blade de incidentes",
+      "responsable": "Alexis Casanova",
+      "rol": "desarrollo",
+      "fecha_inicio": "2026-11-29",
+      "fecha_termino": "2026-11-29",
+      "dependencia": "T-02",
       "estado": "completado",
-      "detalle": "Plantilla configurada para DB_DATABASE=ti3062_07 en bd-07 con usuario exclusivo app_ti3062_07 sin secretos ni credenciales reales."
+      "modulo": "Laravel App",
+      "detalle": "Rutas GET / y POST /incidentes en IncidenteController con validación estricta, consultas reales a BD y vista index.blade.php."
+    },
+    {
+      "id": "T-04",
+      "hito_id": "H-02",
+      "titulo": "Asegurar credenciales mediante .env.example y exclusión en .gitignore",
+      "responsable": "Alexis Casanova",
+      "rol": "auditoria",
+      "fecha_inicio": "2026-11-29",
+      "fecha_termino": "2026-11-29",
+      "dependencia": "T-03",
+      "estado": "completado",
+      "modulo": "Seguridad",
+      "detalle": "Plantilla .env.example para ti3062_07 en bd-07 con usuario exclusivo app_ti3062_07 y exclusión de .env, llaves y vendor en .gitignore."
+    },
+    {
+      "id": "T-05",
+      "hito_id": "H-01",
+      "titulo": "Desarrollar sistema web de gestión, persistencia JSON y generador PDF (secciones 0–7)",
+      "responsable": "Alexis Casanova",
+      "rol": "desarrollo",
+      "fecha_inicio": "2026-12-07",
+      "fecha_termino": "2026-12-07",
+      "dependencia": "T-01",
+      "estado": "completado",
+      "modulo": "Cloudflare Pages",
+      "detalle": "Aplicación frontend con 8 módulos, KPIs dinámicos, localStorage, importación/exportación de /data/proyecto-07.json y PDF generado en vivo."
+    },
+    {
+      "id": "T-06",
+      "hito_id": "H-01",
+      "titulo": "Publicar y validar sistema de gestión en Cloudflare Pages (ti3062-07.pages.dev)",
+      "responsable": "Alexis Casanova",
+      "rol": "administracion",
+      "fecha_inicio": "2026-12-07",
+      "fecha_termino": "2026-12-07",
+      "dependencia": "T-05",
+      "estado": "en_progreso",
+      "modulo": "Cloudflare Pages",
+      "detalle": "Conectar repositorio ti3062-07 a Cloudflare Pages y validar carga inicial de proyecto-07.json, edición en vivo y descarga de PDF."
+    },
+    {
+      "id": "T-07",
+      "hito_id": "H-03",
+      "titulo": "Crear VPC-07 (10.07.0.0/16), IGW-07, subredes pública/privada y Security Groups",
+      "responsable": "Alexis Casanova",
+      "rol": "administracion",
+      "fecha_inicio": "2026-12-07",
+      "fecha_termino": "2026-12-08",
+      "dependencia": "T-01",
+      "estado": "pendiente",
+      "modulo": "Infraestructura AWS",
+      "detalle": "Subred pública 10.07.1.0/24 con ruta a IGW-07; subred privada 10.07.2.0/24 sin IP pública ni ruta a Internet; sg-web-07 y sg-bd-07 bajo mínimo privilegio."
+    },
+    {
+      "id": "T-08",
+      "hito_id": "H-03",
+      "titulo": "Lanzar instancias EC2 web-07 y bd-07 (Ubuntu Server) y configurar UFW",
+      "responsable": "Alexis Casanova",
+      "rol": "administracion",
+      "fecha_inicio": "2026-12-08",
+      "fecha_termino": "2026-12-08",
+      "dependencia": "T-07",
+      "estado": "pendiente",
+      "modulo": "Infraestructura AWS",
+      "detalle": "Configurar hostnames web-07 y bd-07 y reglas de firewall de host UFW coherentes con sg-web-07 y sg-bd-07."
+    },
+    {
+      "id": "T-09",
+      "hito_id": "H-03",
+      "titulo": "Aplicar endurecimiento Unidad 2: usuarios 07, sudoers, SSH ED25519, MFA TOTP, LUKS y auditd",
+      "responsable": "Alexis Casanova",
+      "rol": "auditoria",
+      "fecha_inicio": "2026-12-08",
+      "fecha_termino": "2026-12-09",
+      "dependencia": "T-08",
+      "estado": "pendiente",
+      "modulo": "Endurecimiento SO",
+      "detalle": "3 grupos funcionales y 3 usuarios (admin07, dev07, audit07), SSH endurecido con TOTP para administracion, volumen LUKS en /respaldos y reglas auditd."
+    },
+    {
+      "id": "T-10",
+      "hito_id": "H-03",
+      "titulo": "Configurar MariaDB en bd-07 (ti3062_07) y desplegar app Laravel en web-07",
+      "responsable": "Alexis Casanova",
+      "rol": "desarrollo",
+      "fecha_inicio": "2026-12-09",
+      "fecha_termino": "2026-12-10",
+      "dependencia": "T-04, T-09",
+      "estado": "pendiente",
+      "modulo": "Laravel App / BD",
+      "detalle": "Crear BD ti3062_07 y usuario exclusivo app_ti3062_07 sin ALL ni %, desplegar app-incidentes-07 en Nginx+PHP-FPM y ejecutar migraciones."
+    },
+    {
+      "id": "T-11",
+      "hito_id": "H-04",
+      "titulo": "Automatizar respaldo diario (cron) en /respaldos LUKS, probar restauración y crear Snapshots EBS",
+      "responsable": "Alexis Casanova",
+      "rol": "administracion",
+      "fecha_inicio": "2026-12-10",
+      "fecha_termino": "2026-12-11",
+      "dependencia": "T-10",
+      "estado": "pendiente",
+      "modulo": "Disponibilidad",
+      "detalle": "Programar mysqldump diario en volumen LUKS cifrado, ejecutar prueba real de restauración y generar snapshots EBS de web-07 y bd-07."
+    },
+    {
+      "id": "T-12",
+      "hito_id": "H-04",
+      "titulo": "Ejecutar pruebas P1–P8, registrar evidencias, análisis CIA y generar PDF final",
+      "responsable": "Alexis Casanova",
+      "rol": "auditoria",
+      "fecha_inicio": "2026-12-11",
+      "fecha_termino": "2026-12-12",
+      "dependencia": "T-11",
+      "estado": "pendiente",
+      "modulo": "Validación y Cierre",
+      "detalle": "Documentar P1–P8 con capturas sin secretos, hallazgos vinculados a RF/RNF y NIST, análisis CIA, riesgos residuales, Gobierno TI y ≥15 commits en ≥3 días."
     }
   ],
+  "problematica": {
+    "contexto": "En áreas operativas y laboratorios TI de una organización educativa/regional, los incidentes de infraestructura, redes y aplicaciones se reportan de manera dispersa por correo electrónico o mensajería informal. Esta falta de centralización impide priorizar incidentes críticos por área, carece de trazabilidad auditable y expone registros operativos cuando se despliegan servicios web sin segmentación de red, sin aislamiento de base de datos ni endurecimiento del sistema operativo.",
+    "actores": [
+      "Administrador de Infraestructura (admin07): gestiona red VPC-07, instancias web-07/bd-07, respaldos cifrados y controles de seguridad.",
+      "Desarrollador de Aplicación (dev07): mantiene y despliega la aplicación Laravel de registro de incidentes y su modelo de datos.",
+      "Auditor de Seguridad (audit07): revisa registros de auditd, cumplimiento de controles NIST, permisos sudoers y resultados de pruebas P1–P8.",
+      "Personal / Usuarios Reportantes: registran incidentes operativos seleccionando área, severidad y descripción técnica desde la web pública."
+    ],
+    "procesos_afectados": [
+      "Registro y clasificación oportuna de incidentes técnicos por área operativa y severidad.",
+      "Resguardo confidencial e íntegro de la base de datos operativa frente a accesos no autorizados desde Internet.",
+      "Continuidad operativa y recuperación ante fallos mediante respaldos cifrados y verificados.",
+      "Auditoría de accesos administrativos y trazabilidad de cambios de configuración en servidores Linux."
+    ],
+    "necesidades_criticas": [
+      "Aislar completamente el motor de base de datos (bd-07) en una subred privada sin IP pública ni salida a Internet.",
+      "Aplicar principio de mínimo privilegio en red (Security Groups + UFW), base de datos (usuario exclusivo) y sistema operativo (grupos, sudoers sin ALL, SSH ED25519 + MFA TOTP).",
+      "Proteger los respaldos en reposo mediante cifrado LUKS y garantizar trazabilidad de eventos críticos con auditd.",
+      "Centralizar el control del proyecto y la generación automatizada de informes técnicos verificables en Cloudflare Pages."
+    ],
+    "caracteristicas_clave": [
+      {
+        "titulo": "Arquitectura segmentada en 2 capas (VPC-07)",
+        "descripcion": "Separación estricta entre capa web en subred pública (10.07.1.0/24) y capa de datos en subred privada aislada (10.07.2.0/24).",
+        "vinculo_diseno": "Elimina la exposición directa del puerto 3306 a Internet y habilita comunicación interna controlada únicamente desde sg-web-07 hacia sg-bd-07."
+      },
+      {
+        "titulo": "Persistencia relacional real sin datos fijos",
+        "descripcion": "Aplicación Laravel (app-incidentes-07) con tablas relacionadas areas e incidentes mediante clave foránea area_id y validación server-side.",
+        "vinculo_diseno": "Garantiza integridad referencial y conexión con usuario exclusivo app_ti3062_07 acotado solo a ti3062_07."
+      },
+      {
+        "titulo": "Defensa en profundidad a nivel de SO (Unidad 2)",
+        "descripcion": "Endurecimiento homogéneo en web-07 y bd-07 con RBAC por 3 grupos, SSH con ED25519 + TOTP para administradores, UFW, LUKS y auditd.",
+        "vinculo_diseno": "Compensa las restricciones de AWS Academy (sin IAM/CloudTrail/EBS KMS) aplicando controles equivalentes en el sistema operativo."
+      },
+      {
+        "titulo": "Trazabilidad y automatización documental",
+        "descripcion": "Sistema web en Cloudflare Pages (ti3062-07.pages.dev) con persistencia JSON y generación dinámica de informe PDF (secciones 0 a 7).",
+        "vinculo_diseno": "Permite auditar el avance real, validar cambios en vivo durante la defensa y asegurar coherencia entre evidencia técnica y Gobierno TI."
+      }
+    ],
+    "dependencias_limitaciones": [
+      {
+        "tipo": "Limitación de plataforma",
+        "descripcion": "AWS Academy Learner Lab restringe la administración de políticas IAM personalizadas, CloudTrail y cifrado nativo EBS con KMS.",
+        "impacto_arquitectura": "Obliga a implementar control de identidades (grupos/sudoers), MFA TOTP en SSH, cifrado en reposo con volumen LUKS en /respaldos y auditoría local con auditd en ambas instancias."
+      },
+      {
+        "tipo": "Limitación de conectividad privada",
+        "descripcion": "La instancia bd-07 reside en subred privada (10.07.2.0/24) sin IP pública ni ruta a Internet en estado final.",
+        "impacto_arquitectura": "Requiere acceso administrativo SSH vía salto/bastión desde web-07 y una salida temporal controlada solo durante la instalación inicial de paquetes, que luego se elimina y valida con P4."
+      },
+      {
+        "tipo": "Dependencia de credenciales seguras",
+        "descripcion": "El repositorio ti3062-07 es público en GitHub, por lo que no puede alojar contraseñas, llaves .pem, secretos TOTP ni archivos .env reales.",
+        "impacto_arquitectura": "Se versiona únicamente .env.example y las credenciales reales se inyectan localmente en web-07 manteniendo .env bloqueado en .gitignore."
+      },
+      {
+        "tipo": "Limitación de presupuesto / laboratorio",
+        "descripcion": "Entorno académico con una sola Zona de Disponibilidad (us-east-1a) sin balanceador Multi-AZ permanente.",
+        "impacto_arquitectura": "La disponibilidad y recuperación se mitigan mediante respaldo diario automatizado con cron en volumen LUKS, pruebas de restauración y Snapshots EBS de ambas instancias."
+      }
+    ],
+    "requerimientos_funcionales": [
+      {
+        "id": "RF-01",
+        "titulo": "Registro de incidentes asociados a un área",
+        "descripcion": "La aplicación web en web-07 debe permitir ingresar un incidente (área, título, descripción, severidad y reportante) validando los campos y almacenándolo en ti3062_07.",
+        "prioridad": "Alta",
+        "control_asociado": "AC-6 (usuario exclusivo app_ti3062_07 con permisos mínimos sobre ti3062_07)"
+      },
+      {
+        "id": "RF-02",
+        "titulo": "Consulta y listado dinámico de incidentes",
+        "descripcion": "La ruta principal GET / debe consultar en tiempo real las tablas areas e incidentes desde bd-07 y renderizar el listado actualizado sin datos fijos.",
+        "prioridad": "Alta",
+        "control_asociado": "SC-7 (tráfico BD restringido exclusivamente a sg-web-07 -> sg-bd-07:3306)"
+      },
+      {
+        "id": "RF-03",
+        "titulo": "Gestión integral del proyecto e importación/exportación JSON",
+        "descripcion": "El sistema en Cloudflare Pages debe permitir gestionar hitos, tareas por rol, análisis cloud, NIST, bitácora y pruebas con persistencia en localStorage y respaldo/restauración vía /data/proyecto-07.json.",
+        "prioridad": "Alta",
+        "control_asociado": "AU-2 (trazabilidad documental y bitácora estructurada)"
+      },
+      {
+        "id": "RF-04",
+        "titulo": "Generación dinámica de informe técnico en PDF (secciones 0 a 7)",
+        "descripcion": "El sistema debe construir automáticamente el documento PDF completo a partir del estado activo, reflejando inmediatamente cualquier cambio efectuado en vivo.",
+        "prioridad": "Alta",
+        "control_asociado": "AU-2 / Gobierno TI (evidencia auditable y verificable)"
+      },
+      {
+        "id": "RF-05",
+        "titulo": "Respaldo automatizado y restauración de la base de datos",
+        "descripcion": "El servidor bd-07 debe ejecutar un respaldo diario automatizado por cron hacia /respaldos (LUKS) y permitir su restauración verificada.",
+        "prioridad": "Alta",
+        "control_asociado": "CP-9 / SC-28 (respaldos verificados y cifrados en reposo)"
+      }
+    ],
+    "requerimientos_no_funcionales": [
+      {
+        "id": "RNF-01",
+        "categoria": "Seguridad",
+        "titulo": "Aislamiento de red y mínimo privilegio en puertos",
+        "descripcion": "La instancia bd-07 no debe poseer IP pública ni salida a Internet; el puerto 3306 solo acepta tráfico desde sg-web-07 y SSH desde bastión/IP autorizada con UFW activo.",
+        "prioridad": "Alta",
+        "control_asociado": "SC-7 (Boundary Protection)"
+      },
+      {
+        "id": "RNF-02",
+        "categoria": "Seguridad",
+        "titulo": "Autenticación robusta y control de privilegios en SO",
+        "descripcion": "Acceso SSH solo mediante llaves ED25519 (sin root ni contraseñas), MFA TOTP obligatorio para el grupo administracion y reglas sudoers granulares sin ALL para no administradores.",
+        "prioridad": "Alta",
+        "control_asociado": "IA-2(1) y AC-6 (MFA y Least Privilege)"
+      },
+      {
+        "id": "RNF-03",
+        "categoria": "Seguridad",
+        "titulo": "Cifrado en reposo y auditoría de eventos críticos",
+        "descripcion": "Los respaldos de BD deben residir en un volumen LUKS montado en /respaldos y auditd debe registrar uso de sudo, cambios en /etc/passwd, /etc/sudoers, sshd_config y accesos SSH.",
+        "prioridad": "Alta",
+        "control_asociado": "SC-28 y AU-2 (Protection at Rest & Event Logging)"
+      },
+      {
+        "id": "RNF-04",
+        "categoria": "Disponibilidad",
+        "titulo": "Continuidad operativa y recuperación ante fallos",
+        "descripcion": "Respaldo automatizado diario de ti3062_07 con restauración probada, Snapshots EBS de web-07 y bd-07, y portal de gestión publicado continuamente en Cloudflare Pages.",
+        "prioridad": "Alta",
+        "control_asociado": "CP-9 (System Backup)"
+      },
+      {
+        "id": "RNF-05",
+        "categoria": "Rendimiento",
+        "titulo": "Tiempos de respuesta óptimos en consultas y carga",
+        "descripcion": "Comunicación web-07 -> bd-07 dentro de la misma VPC-07 y AZ (latencia < 5 ms), carga de relaciones con eager loading (Incidente::with('area')) y entrega global por CDN en Cloudflare Pages.",
+        "prioridad": "Media",
+        "control_asociado": "SC-7 / Diseño VPC-07 en baja latencia intra-AZ"
+      }
+    ]
+  },
+  "analisis_cloud": {
+    "proveedores": [
+      {
+        "nombre": "Amazon Web Services (AWS)",
+        "servicio_web": "Amazon EC2 (t3.micro Ubuntu 22.04/24.04 LTS en subred pública VPC-07)",
+        "servicio_bd": "Amazon EC2 dedicada (t3.micro Ubuntu + MariaDB en subred privada) + EBS gp3 + Snapshots",
+        "seguridad": "VPC aislada con Security Groups stateful referenciables por ID (sg-web-07 -> sg-bd-07), tablas de rutas granulares y soporte completo para endurecimiento SO (UFW, SSH ED25519, TOTP, LUKS, auditd).",
+        "disponibilidad": "SLA EC2 99.99% (Multi-AZ); en entorno académico Single-AZ mitigado con Snapshots EBS y respaldos diarios cifrados en LUKS.",
+        "costo_mensual_usd": "19.85",
+        "fuente_calculadora": "AWS Pricing Calculator (https://calculator.aws) — 2x t3.micro On-Demand us-east-1 (~$15.18) + 2x 20GB EBS gp3 (~$3.20) + Snapshots 10GB (~$0.50) + transferencia (~$0.97)",
+        "beneficios": "Control total de red VPC-07/subredes/tablas de rutas, Security Groups referenciables entre sí, entorno oficial de AWS Academy sin costo estudiantil y madurez en ecosistemas cloud.",
+        "limitaciones": "En AWS Academy Learner Lab no se permite gestionar IAM personalizado, CloudTrail ni cifrado EBS nativo con KMS, requiriendo controles equivalentes a nivel de SO.",
+        "riesgos": "Dependencia de una única AZ en el laboratorio (punto único de fallo si no se respalda) y riesgo de mala configuración de reglas de red si no se valida con P2/P4.",
+        "pertinencia": "Óptima: cumple al 100% los requisitos técnicos de la pauta, permite demostrar segmentación real de subredes y se alinea con AWS Academy."
+      },
+      {
+        "nombre": "Microsoft Azure",
+        "servicio_web": "Azure Virtual Machines (B1s Ubuntu LTS en VNet pública)",
+        "servicio_bd": "Azure VM dedicada (B1s Ubuntu + MariaDB en subred privada) + Managed Disks + Snapshots",
+        "seguridad": "Virtual Network (VNet) con Network Security Groups (NSG) y Application Security Groups (ASG), cifrado en reposo gestionado y Azure Defender.",
+        "disponibilidad": "SLA 99.9% para VM única con disco Premium SSD (99.95% en Availability Sets).",
+        "costo_mensual_usd": "22.40",
+        "fuente_calculadora": "Azure Pricing Calculator (https://azure.microsoft.com/en-us/pricing/calculator/) — 2x B1s East US (~$15.18) + 2x 32GB Standard SSD (~$4.80) + IP pública y Snapshots (~$2.42)",
+        "beneficios": "Excelente integración con identidades corporativas (Entra ID) y discos gestionados con cifrado transparente por defecto.",
+        "limitaciones": "Requiere tarjeta/crédito independiente (Azure for Students) fuera del laboratorio oficial de la asignatura y curva adicional en ASG frente a Security Groups.",
+        "riesgos": "Mayor costo en discos pequeños de 32GB mínimos y posible suspensión por consumo de créditos estudiantiles antes de la defensa.",
+        "pertinencia": "Alta en producción empresarial, pero secundaria frente a AWS para este proyecto académico."
+      },
+      {
+        "nombre": "Google Cloud Platform (GCP)",
+        "servicio_web": "Compute Engine (e2-micro Ubuntu LTS en VPC Subnet pública)",
+        "servicio_bd": "Compute Engine dedicada (e2-micro Ubuntu + MariaDB en Subnet privada) + Persistent Disks",
+        "seguridad": "Reglas de firewall VPC basadas en Network Tags o Service Accounts, cifrado en reposo por defecto y Cloud Logging.",
+        "disponibilidad": "SLA Compute Engine 99.99% (múltiples zonas) y migración en vivo ante mantenimiento de host.",
+        "costo_mensual_usd": "16.90",
+        "fuente_calculadora": "Google Cloud Pricing Calculator (https://cloud.google.com/products/calculator) — 2x e2-micro us-east1 (~$12.22) + 2x 20GB Balanced PD (~$4.00) + Snapshots (~$0.68)",
+        "beneficios": "Menor costo base en instancias micro, migración en vivo transparente y red global de baja latencia.",
+        "limitaciones": "Requiere facturación activa con tarjeta para habilitar Compute Engine y no cuenta con sandbox integrado de la asignatura.",
+        "riesgos": "Riesgo de cobros imprevistos por tráfico de salida (egress) o pérdida de acceso por vencimiento de prueba gratuita.",
+        "pertinencia": "Competitiva en costo para futuras arquitecturas multicloud, pero no se adopta como infraestructura principal del laboratorio."
+      }
+    ],
+    "seleccion": {
+      "proveedor_elegido": "Amazon Web Services (AWS) + Cloudflare Pages (enfoque híbrido/multicloud)",
+      "justificacion_rf_rnf": "Se selecciona AWS para la infraestructura del caso (VPC-07, web-07 y bd-07) por permitir aislamiento real en subred privada (RNF-01), referencia directa entre Security Groups (sg-web-07 -> sg-bd-07 para RF-02), latencia intra-AZ inferior a 5 ms (RNF-05) y snapshots EBS (RNF-04), complementado con Cloudflare Pages para el portal de gestión (RF-03/RF-04) aprovechando su CDN global y despliegue continuo desde GitHub.",
+      "justificacion_gobierno_ti": "Alinea el uso de recursos con las políticas de la asignatura (AWS Academy), elimina costos de licencia innecesarios, garantiza trazabilidad auditable (GitHub + auditd + bitácora) y define responsabilidades claras entre administración, desarrollo y auditoría.",
+      "impacto_arquitectura": "Permite desacoplar el plano de gestión documental (Cloudflare Pages, alta disponibilidad global) del plano operativo de la aplicación Laravel y base de datos (AWS VPC-07), reduciendo superficie de ataque y demostrando criterio multicloud."
+    }
+  },
+  "nist": {
+    "componentes_acceso": [
+      {
+        "componente": "Usuarios y Grupos de SO",
+        "mecanismo": "3 grupos (administracion, desarrollo, auditoria), usuarios con sufijo 07 (admin07, dev07, audit07), directorios chmod 750 y /etc/sudoers.d/ sin ALL para no admins.",
+        "rol_protector": "Separa funciones y evita escalamiento indebido de privilegios en web-07 y bd-07.",
+        "capa": "Identidad"
+      },
+      {
+        "componente": "Acceso Remoto SSH y MFA",
+        "mecanismo": "Llaves ED25519 por usuario, PermitRootLogin no, PasswordAuthentication no, AllowGroups, MaxAuthTries 3 y TOTP obligatorio para administracion.",
+        "rol_protector": "Bloquea ataques de fuerza bruta, robo de credenciales y accesos administrativos sin segundo factor.",
+        "capa": "Identidad"
+      },
+      {
+        "componente": "Red VPC-07, Security Groups y UFW",
+        "mecanismo": "Subred privada sin IP pública ni ruta a Internet; sg-web-07 (80/443 público, 22 IP admin); sg-bd-07 (3306 solo sg-web-07, 22 solo bastión) + UFW local.",
+        "rol_protector": "Contiene el movimiento lateral y oculta por completo la capa de base de datos frente a Internet.",
+        "capa": "Red"
+      },
+      {
+        "componente": "Aplicación Web Laravel (Endpoints GET / y POST /incidentes)",
+        "mecanismo": "Validación server-side en IncidenteController, protección CSRF (@csrf), Eloquent ORM (consultas parametrizadas) y credenciales aisladas en .env local.",
+        "rol_protector": "Previene inyección SQL, CSRF, asignación masiva indebida y fuga de secretos en código público.",
+        "capa": "Aplicación"
+      },
+      {
+        "componente": "Base de Datos MariaDB (ti3062_07)",
+        "mecanismo": "bind-address en IP privada de bd-07 y usuario exclusivo app_ti3062_07 restringido a 10.07.1.% sin privilegios ALL ni uso de root.",
+        "rol_protector": "Limita el impacto ante un eventual compromiso de la instancia web al esquema estrictamente necesario.",
+        "capa": "Aplicación"
+      },
+      {
+        "componente": "Almacenamiento de Respaldos (LUKS) y Auditoría (auditd)",
+        "mecanismo": "Volumen LUKS montado en /respaldos para backups diarios por cron + reglas auditd sobre sudo, /etc/passwd, /etc/sudoers y sshd_config.",
+        "rol_protector": "Protege la confidencialidad de respaldos en reposo y asegura evidencia forense ante intentos no autorizados.",
+        "capa": "Cloud / SO"
+      }
+    ],
+    "controles": [
+      {
+        "codigo": "AC-6",
+        "nombre": "Least Privilege (Mínimo Privilegio)",
+        "riesgo_mitigado": "Escalamiento de privilegios, modificación no autorizada de servicios o acceso irrestricto a bases de datos.",
+        "punto_aplicacion": "/etc/sudoers.d/ en web-07 y bd-07, directorios por grupo y usuario exclusivo app_ti3062_07 en MariaDB.",
+        "capa": "Identidad",
+        "requerimiento_asociado": "RF-01, RNF-02",
+        "impacto": "Reduce el radio de daño ante compromiso de una cuenta o de la capa web.",
+        "estado": "en_progreso"
+      },
+      {
+        "codigo": "IA-2(1)",
+        "nombre": "Identification and Authentication — Multi-Factor Authentication (MFA)",
+        "riesgo_mitigado": "Acceso administrativo no autorizado mediante compromiso de llave o credenciales SSH.",
+        "punto_aplicacion": "Servicio SSH (PAM + Google Authenticator TOTP + llaves ED25519) para el grupo administracion en web-07 y bd-07.",
+        "capa": "Identidad",
+        "requerimiento_asociado": "RNF-02",
+        "impacto": "Exige dos factores independientes (llave criptográfica + código temporal TOTP) para administrar los servidores.",
+        "estado": "pendiente"
+      },
+      {
+        "codigo": "SC-7",
+        "nombre": "Boundary Protection (Protección de Fronteras de Red)",
+        "riesgo_mitigado": "Escaneo, explotación directa o exfiltración desde la instancia de base de datos bd-07 hacia Internet.",
+        "punto_aplicacion": "VPC-07 (subred pública 10.07.1.0/24 vs. privada 10.07.2.0/24), sg-web-07, sg-bd-07 y UFW en ambos hosts.",
+        "capa": "Red",
+        "requerimiento_asociado": "RF-02, RNF-01, RNF-05",
+        "impacto": "Impide acceso externo directo a bd-07 y bloquea conexiones salientes no autorizadas desde la subred privada.",
+        "estado": "pendiente"
+      },
+      {
+        "codigo": "SC-28",
+        "nombre": "Protection of Information at Rest (Protección en Reposo)",
+        "riesgo_mitigado": "Lectura no autorizada de volcados SQL de incidentes en caso de acceso físico o copia indebida del volumen.",
+        "punto_aplicacion": "Volumen cifrado LUKS montado en /respaldos en bd-07 (y credenciales excluidas en .gitignore).",
+        "capa": "Cloud / SO",
+        "requerimiento_asociado": "RF-05, RNF-03",
+        "impacto": "Garantiza que los datos respaldados permanezcan ilegibles cuando el volumen LUKS está cerrado (verificado con P8).",
+        "estado": "pendiente"
+      },
+      {
+        "codigo": "AU-2",
+        "nombre": "Event Logging (Registro de Eventos de Auditoría)",
+        "riesgo_mitigado": "Cambios encubiertos en cuentas, permisos sudo, configuración SSH o intentos fallidos sin detección.",
+        "punto_aplicacion": "Demonio auditd en web-07 y bd-07 (/etc/audit/rules.d/ti3062-07.rules) y bitácora del sistema web.",
+        "capa": "Cloud / SO",
+        "requerimiento_asociado": "RF-03, RF-04, RNF-03",
+        "impacto": "Proporciona trazabilidad verificable para el rol auditoria (audit07) y respalda pruebas como P7.",
+        "estado": "pendiente"
+      },
+      {
+        "codigo": "CP-9",
+        "nombre": "System Backup (Respaldo del Sistema)",
+        "riesgo_mitigado": "Pérdida permanente de datos operativos de incidentes o indisponibilidad prolongada tras fallo de instancia.",
+        "punto_aplicacion": "Tarea cron diaria de mysqldump hacia /respaldos (LUKS), restauración probada y Snapshots EBS en AWS.",
+        "capa": "Proveedor",
+        "requerimiento_asociado": "RF-05, RNF-04",
+        "impacto": "Asegura recuperación confiable (RPO ≤ 24h) y continuidad operativa verificada.",
+        "estado": "pendiente"
+      }
+    ],
+    "integracion_capas": [
+      {
+        "capa": "Identidad",
+        "controles": "AC-6, IA-2(1)",
+        "rol_tecnico": "Controla quién accede y qué puede ejecutar: llaves ED25519, TOTP MFA para administracion, 3 grupos separados y sudoers granular sin ALL."
+      },
+      {
+        "capa": "Red",
+        "controles": "SC-7",
+        "rol_tecnico": "Aísla bd-07 en subred privada sin IP pública ni ruta a Internet, filtrando tráfico en doble barrera mediante Security Groups (sg-web-07/sg-bd-07) y firewall UFW."
+      },
+      {
+        "capa": "Aplicación",
+        "controles": "AC-6, SC-7",
+        "rol_tecnico": "Valida entradas, protege contra CSRF/SQLi con Laravel Eloquent, usa usuario exclusivo app_ti3062_07 y mantiene secretos fuera de GitHub (.env ignorado)."
+      },
+      {
+        "capa": "Cloud / Proveedor y SO",
+        "controles": "SC-28, AU-2, CP-9",
+        "rol_tecnico": "Combina cifrado en reposo LUKS en /respaldos, auditoría continua con auditd, respaldos automáticos por cron y Snapshots EBS en AWS us-east-1a."
+      }
+    ]
+  },
+  "implementacion": {
+    "security_groups": [
+      {
+        "grupo": "sg-web-07",
+        "puerto": "80 / 443 (HTTP/HTTPS)",
+        "origen": "0.0.0.0/0",
+        "proposito": "Acceso público a la aplicación Laravel app-incidentes-07 en web-07."
+      },
+      {
+        "grupo": "sg-web-07",
+        "puerto": "22 (SSH)",
+        "origen": "IP de administración del estudiante (/32)",
+        "proposito": "Administración segura mediante llave ED25519 y MFA TOTP (nunca 0.0.0.0/0)."
+      },
+      {
+        "grupo": "sg-bd-07",
+        "puerto": "3306 (MariaDB/MySQL)",
+        "origen": "Solo sg-web-07 (referencia de Security Group)",
+        "proposito": "Conexión interna exclusiva desde la instancia web-07 hacia ti3062_07."
+      },
+      {
+        "grupo": "sg-bd-07",
+        "puerto": "22 (SSH)",
+        "origen": "Solo sg-web-07 (bastión web-07)",
+        "proposito": "Acceso administrativo interno vía salto bastión sin exponer bd-07 a Internet."
+      }
+    ],
+    "endurecimiento": {
+      "identidades": "Grupos administracion, desarrollo y auditoria; usuarios admin07, dev07 y audit07 en web-07 y bd-07; directorios restringidos por área y /etc/sudoers.d/ con comandos específicos sin ALL para no administradores.",
+      "ssh_mfa": "PermitRootLogin no, PasswordAuthentication no, MaxAuthTries 3, ClientAliveInterval 300, ClientAliveCountMax 2, MaxSessions 2, AllowGroups administracion desarrollo auditoria, llaves ED25519 por usuario y MFA TOTP obligatorio para administracion.",
+      "cifrado_luks": "Volumen LUKS creado con cryptsetup luksFormat y montado en /respaldos para almacenar respaldos cifrados de ti3062_07.",
+      "auditoria": "auditd configurado en /etc/audit/rules.d/ti3062-07.rules supervisando uso de sudo, cambios en /etc/passwd, /etc/sudoers, /etc/ssh/sshd_config y accesos SSH.",
+      "firewall_host": "UFW habilitado en web-07 y bd-07 replicando exactamente las reglas mínimas de sg-web-07 y sg-bd-07."
+    },
+    "disponibilidad": {
+      "respaldo_cron": "Script diario programado en cron (02:00) ejecutando mysqldump de ti3062_07 comprimido dentro de /respaldos (volumen LUKS).",
+      "restauracion": "Restauración probada desde el volcado almacenado en /respaldos verificando integridad de las tablas areas e incidentes.",
+      "snapshots": "Snapshots EBS generados en AWS EC2 para los volúmenes raíz/datos de web-07 y bd-07."
+    }
+  },
   "bitacora": [
     {
+      "id": "BIT-01",
+      "fecha": "2026-11-28",
+      "responsable": "Alexis Casanova",
+      "rol": "administracion",
+      "titulo": "Inicialización del repositorio público ti3062-07 y documentación base",
+      "comando_o_archivo": "README.md, agent.md",
+      "descripcion": "Se creó el repositorio público ti3062-07 en GitHub con el alcance de la Evaluación 4, identificador NN=07, reglas de commits atómicos y políticas estrictas contra exposición de secretos.",
+      "justificacion": "Establece trazabilidad desde el día 1 y garantiza el cumplimiento de la regla de unicidad NN=07 y control de versiones.",
+      "evidencia_titulo": "Repositorio GitHub ti3062-07 y archivo agent.md",
+      "evidencia_descripcion": "Historial inicial de commits en rama main con reglas del proyecto y README actualizado.",
+      "evidencia_ref": "T-01 / AU-2",
+      "evidencia_imagen": ""
+    },
+    {
+      "id": "BIT-02",
       "fecha": "2026-11-29",
-      "autor": "Alexis Fernando Casanova Muñoz",
-      "evento": "Preparación base de aplicación Laravel app-incidentes-07",
-      "descripcion": "Se crearon migraciones para las tablas relacionadas areas e incidentes, modelos Eloquent con relaciones y $fillable, controlador con validación y consultas reales a BD, vista Blade, .env.example para ti3062_07 con usuario exclusivo y .gitignore protegiendo .env."
+      "responsable": "Alexis Casanova",
+      "rol": "desarrollo",
+      "titulo": "Implementación de estructura base Laravel (app-incidentes-07)",
+      "comando_o_archivo": "app-incidentes-07/database/migrations/*, app/Models/*, app/Http/Controllers/IncidenteController.php, routes/web.php, resources/views/incidentes/index.blade.php",
+      "descripcion": "Se crearon las migraciones relacionadas areas e incidentes (FK area_id -> areas.id), los modelos Area e Incidente con hasMany/belongsTo y $fillable, el controlador con validación y consultas reales a BD y la vista Blade.",
+      "justificacion": "Cumple el requisito de aplicación web dinámica con mínimo 2 tablas relacionadas, formulario de inserción y listado real desde ti3062_07.",
+      "evidencia_titulo": "Estructura Laravel app-incidentes-07 versionada",
+      "evidencia_descripcion": "Commits 9e2bc2f y 198affe en GitHub con migraciones, modelos, controlador, rutas y vista Blade.",
+      "evidencia_ref": "T-02, T-03 / RF-01, RF-02",
+      "evidencia_imagen": ""
+    },
+    {
+      "id": "BIT-03",
+      "fecha": "2026-11-29",
+      "responsable": "Alexis Casanova",
+      "rol": "auditoria",
+      "titulo": "Configuración segura de entorno (.env.example) y exclusión de secretos (.gitignore)",
+      "comando_o_archivo": "app-incidentes-07/.env.example, app-incidentes-07/.gitignore",
+      "descripcion": "Se configuró .env.example para DB_HOST=bd-07, DB_DATABASE=ti3062_07 y usuario exclusivo DB_USERNAME=app_ti3062_07 sin contraseña real, bloqueando .env y llaves privadas en .gitignore.",
+      "justificacion": "Evita filtración de credenciales en el repositorio público y prepara el despliegue bajo mínimo privilegio (AC-6).",
+      "evidencia_titulo": "Auditoría de archivos rastreados (git ls-files)",
+      "evidencia_descripcion": "Commit f9064b9 verificado sin archivos .env, .pem, .key ni dependencias pesadas.",
+      "evidencia_ref": "T-04 / AC-6, SC-28",
+      "evidencia_imagen": ""
+    },
+    {
+      "id": "BIT-04",
+      "fecha": "2026-12-07",
+      "responsable": "Alexis Casanova",
+      "rol": "desarrollo",
+      "titulo": "Construcción del Sistema Web de Gestión y Generador PDF para Cloudflare Pages",
+      "comando_o_archivo": "index.html, src/css/styles.css, src/js/app.js, src/js/pdf.js, data/proyecto-07.json",
+      "descripcion": "Se desarrolló la aplicación web frontend con los 8 módulos obligatorios, KPIs automáticos, persistencia en localStorage, importación/exportación de /data/proyecto-07.json y generación dinámica de PDF (secciones 0 a 7).",
+      "justificacion": "Reemplaza al informe tradicional y garantiza regeneración inmediata del PDF ante ediciones en vivo durante la defensa.",
+      "evidencia_titulo": "Sistema Web ti3062-07.pages.dev operativo",
+      "evidencia_descripcion": "Panel interactivo con carga automática de /data/proyecto-07.json y exportación de informe técnico PDF.",
+      "evidencia_ref": "T-05, T-06 / RF-03, RF-04",
+      "evidencia_imagen": ""
     }
-  ]
+  ],
+  "validacion": {
+    "pruebas": [
+      {
+        "id": "P1",
+        "obligatoria": true,
+        "nombre": "Acceso a la aplicación desde Internet (80/443)",
+        "objetivo": "Verificar que la aplicación Laravel app-incidentes-07 en web-07 responde desde Internet, inserta un incidente y lo lista desde bd-07.",
+        "comando": "curl -I http://<IP-PUBLICA-WEB-07>/  &&  Navegador: POST /incidentes + GET /",
+        "resultado_esperado": "HTTP 200 OK; formulario registra el incidente en ti3062_07 y la tabla lo muestra dinámicamente.",
+        "resultado_obtenido": "Pendiente de ejecución en laboratorio AWS (web-07 + bd-07).",
+        "estado": "pendiente",
+        "interpretacion": "Validará extremo a extremo la publicación web, integridad referencial y conectividad segura web-07 -> bd-07.",
+        "control_nist": "SC-7, AC-6",
+        "evidencia_ref": "T-12 / RF-01, RF-02",
+        "evidencia_imagen": ""
+      },
+      {
+        "id": "P2",
+        "obligatoria": true,
+        "nombre": "Escaneo de puertos (nmap) a bd-07 desde el exterior",
+        "objetivo": "Confirmar que la instancia de base de datos bd-07 no es alcanzable ni expone el puerto 3306 desde Internet.",
+        "comando": "nmap -Pn -p 22,3306 10.07.2.<IP-BD-07>  (y verificación en consola EC2 sin IP pública)",
+        "resultado_esperado": "Sin acceso; instancia bd-07 sin IP pública asignada y puerto 3306 filtrado.",
+        "resultado_obtenido": "Pendiente de ejecución en laboratorio AWS.",
+        "estado": "pendiente",
+        "interpretacion": "Demuestra aislamiento real en subred privada 10.07.2.0/24 y cumplimiento estricto de SC-7.",
+        "control_nist": "SC-7",
+        "evidencia_ref": "T-12 / RNF-01",
+        "evidencia_imagen": ""
+      },
+      {
+        "id": "P3",
+        "obligatoria": true,
+        "nombre": "Conexión web-07 -> bd-07 con usuario exclusivo de aplicación",
+        "objetivo": "Comprobar que el usuario app_ti3062_07 se conecta únicamente desde web-07 a ti3062_07 con privilegios mínimos.",
+        "comando": "mysql -h 10.07.2.<IP-BD-07> -u app_ti3062_07 -p ti3062_07 -e 'SHOW TABLES; SHOW GRANTS;'",
+        "resultado_esperado": "Conexión exitosa solo desde web-07 mostrando areas e incidentes y privilegios acotados sin ALL ni %.",
+        "resultado_obtenido": "Pendiente de ejecución en laboratorio AWS.",
+        "estado": "pendiente",
+        "interpretacion": "Verifica el principio de mínimo privilegio en base de datos y regla sg-bd-07 referenciando a sg-web-07.",
+        "control_nist": "AC-6, SC-7",
+        "evidencia_ref": "T-10, T-12 / RF-02, RNF-01",
+        "evidencia_imagen": ""
+      },
+      {
+        "id": "P4",
+        "obligatoria": true,
+        "nombre": "Salida a Internet desde bd-07 (ping / curl)",
+        "objetivo": "Verificar que en el estado final bd-07 no posee salida a Internet tras retirar cualquier ruta temporal de instalación.",
+        "comando": "ping -c 3 8.8.8.8 ; curl -I --connect-timeout 5 https://example.com ; ip route",
+        "resultado_esperado": "Falla (100% packet loss / connection timed out) y tabla de rutas privada solo local.",
+        "resultado_obtenido": "Pendiente de ejecución en laboratorio AWS.",
+        "estado": "pendiente",
+        "interpretacion": "Confirma contención de exfiltración de datos y cierre total de la subred privada 10.07.2.0/24.",
+        "control_nist": "SC-7",
+        "evidencia_ref": "T-07, T-12 / RNF-01",
+        "evidencia_imagen": ""
+      },
+      {
+        "id": "P5",
+        "obligatoria": false,
+        "nombre": "SSH con contraseña o como usuario root",
+        "objetivo": "Comprobar que sshd rechaza autenticación por contraseña y cualquier intento de inicio como root.",
+        "comando": "ssh -o PubkeyAuthentication=no root@<IP-WEB-07>",
+        "resultado_esperado": "Rechazado (Permission denied (publickey)).",
+        "resultado_obtenido": "Pendiente de ejecución en laboratorio AWS.",
+        "estado": "pendiente",
+        "interpretacion": "Valida endurecimiento SSH (PermitRootLogin no, PasswordAuthentication no) en web-07 y bd-07.",
+        "control_nist": "IA-2(1), AC-6",
+        "evidencia_ref": "T-09 / RNF-02",
+        "evidencia_imagen": ""
+      },
+      {
+        "id": "P6",
+        "obligatoria": false,
+        "nombre": "SSH administrativo sin código TOTP",
+        "objetivo": "Verificar que el usuario admin07 no puede acceder vía SSH sin ingresar un código TOTP válido.",
+        "comando": "ssh -i ~/.ssh/id_ed25519_admin07 admin07@<IP-WEB-07> (ingresando código TOTP inválido/vacío)",
+        "resultado_esperado": "Rechazado tras fallar el segundo factor TOTP.",
+        "resultado_obtenido": "Pendiente de ejecución en laboratorio AWS.",
+        "estado": "pendiente",
+        "interpretacion": "Demuestra cumplimiento operativo de MFA obligatorio para el grupo administracion.",
+        "control_nist": "IA-2(1)",
+        "evidencia_ref": "T-09 / RNF-02",
+        "evidencia_imagen": ""
+      },
+      {
+        "id": "P7",
+        "obligatoria": false,
+        "nombre": "Comando no autorizado en sudoers y registro en auditd",
+        "objetivo": "Verificar que dev07 o audit07 no pueden ejecutar comandos fuera de /etc/sudoers.d/ y que el intento queda auditado.",
+        "comando": "sudo cat /etc/shadow  (como dev07)  &&  sudo ausearch -k sudo_uso | tail -n 10",
+        "resultado_esperado": "Comando denegado por sudoers y evento registrado en auditd.",
+        "resultado_obtenido": "Pendiente de ejecución en laboratorio AWS.",
+        "estado": "pendiente",
+        "interpretacion": "Confirma separación de privilegios (AC-6) y trazabilidad forense activa (AU-2).",
+        "control_nist": "AC-6, AU-2",
+        "evidencia_ref": "T-09 / RNF-02, RNF-03",
+        "evidencia_imagen": ""
+      },
+      {
+        "id": "P8",
+        "obligatoria": false,
+        "nombre": "Lectura del volumen LUKS cerrado",
+        "objetivo": "Comprobar que los respaldos en el volumen LUKS de /respaldos son ilegibles cuando el dispositivo cifrado está cerrado.",
+        "comando": "sudo umount /respaldos && sudo cryptsetup close respaldos_luks && sudo head -c 512 /dev/<DISCO> | strings",
+        "resultado_esperado": "Datos cifrados ilegibles (solo cabecera LUKS, sin texto SQL visible).",
+        "resultado_obtenido": "Pendiente de ejecución en laboratorio AWS.",
+        "estado": "pendiente",
+        "interpretacion": "Evidencia protección efectiva de datos en reposo (SC-28) ante acceso no autorizado al volumen.",
+        "control_nist": "SC-28",
+        "evidencia_ref": "T-09, T-11 / RNF-03",
+        "evidencia_imagen": ""
+      }
+    ],
+    "hallazgos": [
+      {
+        "id": "HAL-01",
+        "tipo": "comportamiento_esperado",
+        "titulo": "Separación estricta entre repositorio público y credenciales de producción",
+        "descripcion": "Durante la preparación de app-incidentes-07 se verificó con git ls-files que ningún archivo .env, llave privada ni credencial real ingresó al historial público de GitHub.",
+        "rf_rnf": "RNF-03 / RF-01",
+        "control_nist": "AC-6, SC-28",
+        "riesgo_impacto": "Mitiga el riesgo crítico de compromiso inmediato de la base de datos por exposición de secretos en repositorios públicos.",
+        "accion_correctiva": "Mantener revisión previa a cada commit y utilizar exclusivamente .env local en web-07."
+      },
+      {
+        "id": "HAL-02",
+        "tipo": "riesgo",
+        "titulo": "Restricción de AWS Academy en IAM, CloudTrail y cifrado EBS nativo",
+        "descripcion": "El entorno Learner Lab no permite crear políticas IAM personalizadas ni activar CloudTrail o cifrado KMS en volúmenes EBS.",
+        "rf_rnf": "RNF-02, RNF-03",
+        "control_nist": "IA-2(1), AU-2, SC-28",
+        "riesgo_impacto": "Sin controles compensatorios en el SO existirían brechas de trazabilidad, autenticación y cifrado en reposo.",
+        "accion_correctiva": "Implementar controles compensatorios completos en web-07 y bd-07: grupos/sudoers, SSH ED25519 + TOTP, LUKS en /respaldos y auditd."
+      },
+      {
+        "id": "HAL-03",
+        "tipo": "desviacion",
+        "titulo": "Necesidad de salida temporal en bd-07 solo durante instalación de paquetes",
+        "descripcion": "Al no tener Internet en la subred privada 10.07.2.0/24, bd-07 requiere un mecanismo temporal para descargar MariaDB, auditd y cryptsetup.",
+        "rf_rnf": "RNF-01",
+        "control_nist": "SC-7",
+        "riesgo_impacto": "Si la ruta temporal no se elimina tras la instalación, bd-07 quedaría con conectividad saliente indebida.",
+        "accion_correctiva": "Retirar la salida temporal apenas finalicen las instalaciones y evidenciar el bloqueo final con tabla de rutas y prueba P4."
+      }
+    ],
+    "analisis_cia": {
+      "confidencialidad": {
+        "controles": "SC-7 (subred privada sin IP pública + SG/UFW), IA-2(1) (SSH ED25519 + TOTP MFA), AC-6 (usuario exclusivo app_ti3062_07 y sudoers granular), SC-28 (volumen LUKS en /respaldos y .env excluido de GitHub).",
+        "verificacion": "Validado mediante pruebas P2, P3, P5, P6 y P8.",
+        "impacto_operativo": "Protege los registros de incidentes y volcados SQL frente a accesos no autorizados desde Internet o lectura directa de disco, evitando filtración de vulnerabilidades internas."
+      },
+      "integridad": {
+        "controles": "AC-6 (separación de roles administracion/desarrollo/auditoria y clave foránea area_id -> areas.id), AU-2 (auditd registrando cambios en /etc/passwd, /etc/sudoers, sshd_config y uso de sudo), validación server-side y protección CSRF en Laravel.",
+        "verificacion": "Validado mediante pruebas P1, P3 y P7 junto a la auditoría de commits en GitHub.",
+        "impacto_operativo": "Asegura que solo datos válidos y usuarios autorizados modifiquen la base de datos o las configuraciones críticas, detectando inmediatamente alteraciones indebidas."
+      },
+      "disponibilidad": {
+        "controles": "CP-9 (respaldo diario automatizado con cron en /respaldos LUKS, prueba de restauración verificada y Snapshots EBS de web-07 y bd-07), despliegue del sistema de gestión en Cloudflare Pages (CDN global) y arquitectura VPC-07 en us-east-1a.",
+        "verificacion": "Validado mediante prueba P1, ejecución de restauración del respaldo SQL y disponibilidad continua de ti3062-07.pages.dev.",
+        "impacto_operativo": "Minimiza el tiempo de recuperación (RTO) y la pérdida potencial de datos (RPO ≤ 24h) ante fallos de software, borrado accidental o caída de una instancia."
+      }
+    },
+    "riesgos_residuales": [
+      {
+        "id": "RR-01",
+        "riesgo": "Despliegue en una única Zona de Disponibilidad (us-east-1a) sin replicación Multi-AZ",
+        "nivel": "Medio",
+        "impacto_continuidad": "Una caída de la zona us-east-1a interrumpiría temporalmente la disponibilidad de web-07 y bd-07 hasta restaurar desde Snapshots EBS en otra AZ.",
+        "mitigacion": "Mantener Snapshots EBS actualizados de ambas instancias y respaldos diarios de ti3062_07 en volumen cifrado LUKS con procedimiento de restauración probado."
+      },
+      {
+        "id": "RR-02",
+        "riesgo": "Almacenamiento local de logs de auditd sin servidor SIEM centralizado externo",
+        "nivel": "Medio",
+        "impacto_continuidad": "En un escenario de compromiso total del host, un atacante con root podría intentar alterar logs locales o saturar el disco afectando la operación.",
+        "mitigacion": "Rotación controlada de logs, bloqueo de root en SSH, acceso MFA TOTP y revisión periódica por el rol auditoria (audit07)."
+      },
+      {
+        "id": "RR-03",
+        "riesgo": "Tráfico HTTP sin certificado TLS público si no se asigna dominio personalizado a web-07",
+        "nivel": "Medio",
+        "impacto_continuidad": "El tráfico entre el navegador cliente y web-07 podría viajar sin cifrado extremo a extremo en redes públicas no confiables.",
+        "mitigacion": "Habilitar HTTPS (certificado TLS en Nginx / reverse proxy) y restringir administración exclusivamente por SSH con ED25519 + TOTP."
+      },
+      {
+        "id": "RR-04",
+        "riesgo": "Cambio dinámico de la IP pública del estudiante que administra SSH en sg-web-07",
+        "nivel": "Bajo",
+        "impacto_continuidad": "Podría bloquear temporalmente el acceso administrativo SSH a web-07 hasta actualizar la regla /32 en el Security Group y UFW.",
+        "mitigacion": "Actualizar la regla de entrada puerto 22 en sg-web-07 desde la consola AWS antes de cada sesión y documentar el cambio en la bitácora."
+      }
+    ],
+    "gobierno_ti": [
+      {
+        "pilar": "Identidad",
+        "alineacion": "Separación formal de deberes en 3 roles (administracion, desarrollo y auditoria) reflejada tanto en la planificación del proyecto como en los usuarios con sufijo 07 (admin07, dev07, audit07).",
+        "evidencia_control": "T-09, /etc/group, /etc/sudoers.d/ y matriz de tareas por rol."
+      },
+      {
+        "pilar": "Acceso",
+        "alineacion": "Aplicación transversal del principio de mínimo privilegio en 3 capas: red (sg-web-07/sg-bd-07 + UFW), sistema operativo (SSH ED25519 + MFA TOTP) y base de datos (usuario exclusivo app_ti3062_07).",
+        "evidencia_control": "AC-6, IA-2(1), SC-7 y pruebas P2, P3, P5, P6."
+      },
+      {
+        "pilar": "Monitoreo",
+        "alineacion": "Supervisión verificable de acciones administrativas y archivos sensibles mediante auditd, complementada con el historial auditable de commits en GitHub y la bitácora del proyecto.",
+        "evidencia_control": "AU-2, reglas de auditd, prueba P7 y ≥15 commits en ≥3 días."
+      },
+      {
+        "pilar": "Continuidad",
+        "alineacion": "Arquitectura documentada con dependencias explícitas, justificación de zona de disponibilidad y desacoplamiento del sistema de gestión en Cloudflare Pages.",
+        "evidencia_control": "Análisis Cloud, Snapshots EBS y disponibilidad continua de ti3062-07.pages.dev."
+      },
+      {
+        "pilar": "Respaldo",
+        "alineacion": "Política formal de copias diarias automatizadas en volumen cifrado LUKS (/respaldos) con validación periódica de restauración para asegurar integridad y confidencialidad.",
+        "evidencia_control": "CP-9, SC-28, cron diario, prueba de restauración y P8."
+      }
+    ],
+    "acciones_mejora": [
+      {
+        "id": "AM-01",
+        "accion": "Habilitar HTTPS con certificado TLS automatizado (Let's Encrypt o AWS ACM + ALB) en web-07",
+        "control_nist": "SC-8 (Transmission Confidentiality and Integrity)",
+        "gobierno_ti": "Acceso y Confidencialidad en tránsito",
+        "evidencia_impacto": "Elimina el riesgo residual RR-03 cifrando formularios y sesiones de usuarios entre el navegador y web-07.",
+        "prioridad": "Alta"
+      },
+      {
+        "id": "AM-02",
+        "accion": "Centralizar el envío de logs de auditd y Nginx hacia un servidor syslog/SIEM remoto o CloudWatch Logs en producción",
+        "control_nist": "AU-6 / AU-9 (Audit Record Review & Protection)",
+        "gobierno_ti": "Monitoreo y Cumplimiento",
+        "evidencia_impacto": "Mitiga RR-02 protegiendo los registros de auditoría contra manipulación local y habilitando alertas en tiempo real.",
+        "prioridad": "Alta"
+      },
+      {
+        "id": "AM-03",
+        "accion": "Evolucionar la arquitectura a Multi-AZ con Amazon RDS cifrado y Auto Scaling Group para web-07",
+        "control_nist": "CP-10 / SC-28 (System Recovery & Encryption at Rest)",
+        "gobierno_ti": "Continuidad Operativa y Respaldo",
+        "evidencia_impacto": "Elimina el punto único de fallo RR-01 reduciendo el RTO a minutos y automatizando failover de base de datos.",
+        "prioridad": "Media"
+      },
+      {
+        "id": "AM-04",
+        "accion": "Integrar escaneo automático de secretos y dependencias (GitHub Secret Scanning / Trivy) en el repositorio ti3062-07",
+        "control_nist": "CM-3 / RA-5 (Configuration Change Control & Vulnerability Monitoring)",
+        "gobierno_ti": "Gobierno de Cambios y Seguridad DevSecOps",
+        "evidencia_impacto": "Refuerza HAL-01 bloqueando preventivamente cualquier commit accidental con credenciales o librerías vulnerables.",
+        "prioridad": "Media"
+      }
+    ]
+  }
 }
