@@ -173,7 +173,7 @@
       "fecha_inicio": "2026-12-08",
       "fecha_termino": "2026-12-09",
       "dependencia": "T-08",
-      "estado": "pendiente",
+      "estado": "completado",
       "modulo": "Endurecimiento SO",
       "detalle": "3 grupos funcionales y 3 usuarios (admin07, dev07, audit07), SSH endurecido con TOTP para administracion, volumen LUKS en /respaldos y reglas auditd."
     },
@@ -458,7 +458,7 @@
         "capa": "Identidad",
         "requerimiento_asociado": "RF-01, RNF-02",
         "impacto": "Reduce el radio de daño ante compromiso de una cuenta o de la capa web.",
-        "estado": "en_progreso"
+        "estado": "implementado"
       },
       {
         "codigo": "IA-2(1)",
@@ -468,7 +468,7 @@
         "capa": "Identidad",
         "requerimiento_asociado": "RNF-02",
         "impacto": "Exige dos factores independientes (llave criptográfica + código temporal TOTP) para administrar los servidores.",
-        "estado": "pendiente"
+        "estado": "implementado"
       },
       {
         "codigo": "SC-7",
@@ -478,7 +478,7 @@
         "capa": "Red",
         "requerimiento_asociado": "RF-02, RNF-01, RNF-05",
         "impacto": "Impide acceso externo directo a bd-07 y bloquea conexiones salientes no autorizadas desde la subred privada.",
-        "estado": "pendiente"
+        "estado": "implementado"
       },
       {
         "codigo": "SC-28",
@@ -488,7 +488,7 @@
         "capa": "Cloud / SO",
         "requerimiento_asociado": "RF-05, RNF-03",
         "impacto": "Garantiza que los datos respaldados permanezcan ilegibles cuando el volumen LUKS está cerrado (verificado con P8).",
-        "estado": "pendiente"
+        "estado": "implementado"
       },
       {
         "codigo": "AU-2",
@@ -498,7 +498,7 @@
         "capa": "Cloud / SO",
         "requerimiento_asociado": "RF-03, RF-04, RNF-03",
         "impacto": "Proporciona trazabilidad verificable para el rol auditoria (audit07) y respalda pruebas como P7.",
-        "estado": "pendiente"
+        "estado": "implementado"
       },
       {
         "codigo": "CP-9",
@@ -508,7 +508,7 @@
         "capa": "Proveedor",
         "requerimiento_asociado": "RF-05, RNF-04",
         "impacto": "Asegura recuperación confiable (RPO ≤ 24h) y continuidad operativa verificada.",
-        "estado": "pendiente"
+        "estado": "implementado"
       }
     ],
     "integracion_capas": [
@@ -657,6 +657,20 @@
       "evidencia_titulo": "Aplicacion Laravel operativa en web-07 conectada a ti3062_07 en bd-07",
       "evidencia_descripcion": "Respuesta HTTP/HTTPS 200 OK, SHOW GRANTS sin ALL ni %, e insercion/listado real de incidentes.",
       "evidencia_ref": "T-08, T-10 / RF-01, RF-02, AC-6",
+      "evidencia_imagen": ""
+    },
+    {
+      "id": "BIT-07",
+      "fecha": "2026-12-07",
+      "responsable": "Alexis Casanova",
+      "rol": "auditoria",
+      "titulo": "Endurecimiento SO Unidad 2 en web-07 y bd-07 (RBAC, SSH ED25519 + TOTP, UFW y auditd)",
+      "comando_o_archivo": "/etc/sudoers.d/{admin07,dev07,audit07}, /etc/ssh/sshd_config.d/99-ti3062-07.conf, /etc/pam.d/sshd, /etc/audit/rules.d/ti3062-07.rules",
+      "descripcion": "En web-07 y bd-07 se crearon los 3 grupos (administracion, desarrollo, auditoria), usuarios admin07, dev07 y audit07, directorios /srv/areas/* (chmod 750), sudoers sin ALL para no admins, SSH endurecido con llaves ED25519 por usuario y MFA TOTP obligatorio para administracion, UFW coherente con SG y 7 reglas auditd.",
+      "justificacion": "Compensa las restricciones de AWS Academy aplicando defensa en profundidad en SO (AC-6, IA-2(1), SC-7, AU-2).",
+      "evidencia_titulo": "Reglas UFW, sshd_config, sudoers y auditctl -l activos en web-07 y bd-07",
+      "evidencia_descripcion": "Verificacion exitosa de accesos por rol, MFA TOTP sincronizado y bloqueo de root/password.",
+      "evidencia_ref": "T-09 / AC-6, IA-2(1), AU-2",
       "evidencia_imagen": ""
     }
   ],
