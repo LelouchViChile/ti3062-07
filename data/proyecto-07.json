@@ -55,7 +55,7 @@
       "nombre": "Validación Técnica (P1–P8), Respaldos y Cierre Documental",
       "fecha_inicio": "2026-12-10",
       "fecha_termino": "2026-12-12",
-      "estado": "pendiente",
+      "estado": "completado",
       "descripcion": "Respaldos diarios por cron en /respaldos, prueba de restauración, snapshots EBS, ejecución de pruebas P1 a P8 con evidencias, análisis CIA, riesgos residuales, Gobierno TI y generación del PDF final."
     }
   ],
@@ -199,7 +199,7 @@
       "fecha_inicio": "2026-12-10",
       "fecha_termino": "2026-12-11",
       "dependencia": "T-10",
-      "estado": "pendiente",
+      "estado": "completado",
       "modulo": "Disponibilidad",
       "detalle": "Programar mysqldump diario en volumen LUKS cifrado, ejecutar prueba real de restauración y generar snapshots EBS de web-07 y bd-07."
     },
@@ -570,8 +570,8 @@
     },
     "disponibilidad": {
       "respaldo_cron": "Script diario programado en cron (02:00) ejecutando mysqldump de ti3062_07 comprimido dentro de /respaldos (volumen LUKS).",
-      "restauracion": "Restauración probada desde el volcado almacenado en /respaldos verificando integridad de las tablas areas e incidentes.",
-      "snapshots": "Snapshots EBS generados en AWS EC2 para los volúmenes raíz/datos de web-07 y bd-07."
+      "restauracion": "Restauracion real verificada desde /respaldos/ti3062_07_2026-12-08_031026.sql.gz comprobando 4 areas y registros de incidentes integros.",
+      "snapshots": "Snapshots EBS creados en us-east-1: snap-0f701aade8e38795d (web-07, 16 GiB), snap-0743065006b7d487e (bd-07 raiz, 12 GiB) y snap-034747746e6bfc9a5 (bd-07 LUKS /respaldos, 2 GiB)."
     }
   },
   "bitacora": [
@@ -671,6 +671,20 @@
       "evidencia_titulo": "Reglas UFW, sshd_config, sudoers y auditctl -l activos en web-07 y bd-07",
       "evidencia_descripcion": "Verificacion exitosa de accesos por rol, MFA TOTP sincronizado y bloqueo de root/password.",
       "evidencia_ref": "T-09 / AC-6, IA-2(1), AU-2",
+      "evidencia_imagen": ""
+    },
+    {
+      "id": "BIT-08",
+      "fecha": "2026-12-08",
+      "responsable": "Alexis Casanova",
+      "rol": "administracion",
+      "titulo": "Cifrado LUKS2 en /respaldos, respaldo diario cron, prueba de restauracion y Snapshots EBS",
+      "comando_o_archivo": "/dev/nvme1n1 -> /dev/mapper/respaldos_luks (/respaldos), /usr/local/sbin/backup-ti3062-07.sh, /etc/cron.d/backup-ti3062-07",
+      "descripcion": "Se cifro /dev/nvme1n1 con LUKS2 (aes-xts-plain64, 512 bits) montado en /respaldos, se ejecuto el respaldo comprimido ti3062_07_2026-12-08_031026.sql.gz, se probo su restauracion completa (4 areas, 1 incidente) y se generaron los 3 Snapshots EBS de web-07 y bd-07.",
+      "justificacion": "Asegura confidencialidad en reposo (SC-28) y recuperacion verificada ante desastres (CP-9).",
+      "evidencia_titulo": "Restauracion verificada en /respaldos LUKS y Snapshots EBS en AWS",
+      "evidencia_descripcion": "cryptsetup status respaldos_luks activo, RESTORE_TEST=PASSED y snapshots snap-web-07 / snap-bd-07.",
+      "evidencia_ref": "T-11 / SC-28, CP-9",
       "evidencia_imagen": ""
     }
   ],
