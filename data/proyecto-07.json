@@ -47,7 +47,7 @@
       "nombre": "Despliegue en AWS Academy y Endurecimiento de SO (Unidad 2)",
       "fecha_inicio": "2026-12-07",
       "fecha_termino": "2026-12-10",
-      "estado": "pendiente",
+      "estado": "completado",
       "descripcion": "Creación de VPC-07 (10.07.0.0/16), subred pública y privada, Security Groups, UFW, instancias web-07 y bd-07, usuarios sufijo 07, SSH ED25519 + TOTP MFA, volumen LUKS en /respaldos, auditd y despliegue de Laravel conectado a ti3062_07."
     },
     {
@@ -134,7 +134,7 @@
       "fecha_inicio": "2026-12-07",
       "fecha_termino": "2026-12-07",
       "dependencia": "T-05",
-      "estado": "en_progreso",
+      "estado": "completado",
       "modulo": "Cloudflare Pages",
       "detalle": "Conectar repositorio ti3062-07 a Cloudflare Pages y validar carga inicial de proyecto-07.json, edición en vivo y descarga de PDF."
     },
@@ -147,7 +147,7 @@
       "fecha_inicio": "2026-12-07",
       "fecha_termino": "2026-12-08",
       "dependencia": "T-01",
-      "estado": "pendiente",
+      "estado": "completado",
       "modulo": "Infraestructura AWS",
       "detalle": "Subred pública 10.07.1.0/24 con ruta a IGW-07; subred privada 10.07.2.0/24 sin IP pública ni ruta a Internet; sg-web-07 y sg-bd-07 bajo mínimo privilegio."
     },
@@ -160,7 +160,7 @@
       "fecha_inicio": "2026-12-08",
       "fecha_termino": "2026-12-08",
       "dependencia": "T-07",
-      "estado": "pendiente",
+      "estado": "completado",
       "modulo": "Infraestructura AWS",
       "detalle": "Configurar hostnames web-07 y bd-07 y reglas de firewall de host UFW coherentes con sg-web-07 y sg-bd-07."
     },
@@ -186,7 +186,7 @@
       "fecha_inicio": "2026-12-09",
       "fecha_termino": "2026-12-10",
       "dependencia": "T-04, T-09",
-      "estado": "pendiente",
+      "estado": "completado",
       "modulo": "Laravel App / BD",
       "detalle": "Crear BD ti3062_07 y usuario exclusivo app_ti3062_07 sin ALL ni %, desplegar app-incidentes-07 en Nginx+PHP-FPM y ejecutar migraciones."
     },
@@ -629,6 +629,34 @@
       "evidencia_titulo": "Sistema Web ti3062-07.pages.dev operativo",
       "evidencia_descripcion": "Panel interactivo con carga automática de /data/proyecto-07.json y exportación de informe técnico PDF.",
       "evidencia_ref": "T-05, T-06 / RF-03, RF-04",
+      "evidencia_imagen": ""
+    },
+    {
+      "id": "BIT-05",
+      "fecha": "2026-12-07",
+      "responsable": "Alexis Casanova",
+      "rol": "administracion",
+      "titulo": "Creacion de red VPC-07 (10.7.0.0/16), IGW-07, subredes y Security Groups",
+      "comando_o_archivo": "AWS VPC Console us-east-1 (vpc-007247c50088100ea, igw-0946526697f7eb724, sg-0f976ad86548f9243, sg-0c44c04a9d89a8423)",
+      "descripcion": "Se creo VPC-07 con DNS habilitado, subred-publica-07 (10.7.1.0/24, auto-IP publica SI, rt-publica-07 -> IGW-07) y subred-privada-07 (10.7.2.0/24, auto-IP publica NO, rt-privada-07 solo local). Se configuraron web-07-sg (Name=sg-web-07: 80/443 global y 22 Mi IP /32) y bd-07-sg (Name=sg-bd-07: 3306 y 22 solo desde sg-web-07).",
+      "justificacion": "Garantiza segmentacion real en 2 capas y aislamiento total de bd-07 frente a Internet (SC-7).",
+      "evidencia_titulo": "Topologia VPC-07 y reglas sg-web-07 / sg-bd-07 en us-east-1a",
+      "evidencia_descripcion": "Recursos VPC, tablas de rutas y Security Groups verificados en AWS Academy.",
+      "evidencia_ref": "T-07 / SC-7",
+      "evidencia_imagen": ""
+    },
+    {
+      "id": "BIT-06",
+      "fecha": "2026-12-07",
+      "responsable": "Alexis Casanova",
+      "rol": "desarrollo",
+      "titulo": "Provisionamiento EC2 web-07 y bd-07, MariaDB ti3062_07 y despliegue Laravel en Nginx",
+      "comando_o_archivo": "i-01e25561e1c821a18 (web-07: 10.7.1.89), i-0a39caedd08906ecb (bd-07: 10.7.2.43), /etc/nginx/sites-available/app-incidentes-07",
+      "descripcion": "Se desplegaron Ubuntu Server 24.04 LTS en web-07 y bd-07 (con volumen EBS adicional 2 GiB /dev/nvme1n1). En bd-07 se configuro MariaDB con bind-address 10.7.2.43, BD ti3062_07 y usuario exclusivo app_ti3062_07@10.7.1.89 acotado estrictamente a SELECT, INSERT, UPDATE, DELETE. En web-07 se desplego app-incidentes-07 sobre Nginx (HTTP 80 y HTTPS 443) + PHP 8.3-FPM, ejecutando migraciones y poblando 4 areas.",
+      "justificacion": "Cumple la separacion de capas, minimo privilegio en base de datos (AC-6) y persistencia relacional real.",
+      "evidencia_titulo": "Aplicacion Laravel operativa en web-07 conectada a ti3062_07 en bd-07",
+      "evidencia_descripcion": "Respuesta HTTP/HTTPS 200 OK, SHOW GRANTS sin ALL ni %, e insercion/listado real de incidentes.",
+      "evidencia_ref": "T-08, T-10 / RF-01, RF-02, AC-6",
       "evidencia_imagen": ""
     }
   ],
