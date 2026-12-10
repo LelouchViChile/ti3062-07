@@ -25,7 +25,7 @@
       "justificacion_az": "Se selecciona us-east-1a en la región N. Virginia (us-east-1) por ser la región estándar habilitada en AWS Academy Learner Lab, ofreciendo baja latencia desde Chile continental, compatibilidad total con instancias Ubuntu Server t3.micro/t2.micro y soporte directo para snapshots EBS y migración a Multi-AZ en una fase productiva futura."
     },
     "empresa": "ElquiDrones SpA (Venta, Calibración y Soporte Técnico de Drones — La Serena)",
-    "url_app_aws": "http://54.167.243.205"
+    "url_app_aws": "http://54.224.30.243"
   },
   "hitos": [
     {
