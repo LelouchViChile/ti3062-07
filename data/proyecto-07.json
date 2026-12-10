@@ -1,7 +1,7 @@
 {
   "proyecto": {
     "codigo": "ti3062-07",
-    "nombre": "Sistema Integrado de Gestión de Incidentes TI y Seguridad en Infraestructura Cloud AWS",
+    "nombre": "ElquiDrones SpA — Plataforma Segura de Soporte e Incidentes de Drones en AWS",
     "asignatura": "TI3062 — Infraestructura Cloud y Redes",
     "institucion": "INACAP Sede La Serena",
     "docente": "Daniel Ruz Moreno",
@@ -23,7 +23,9 @@
       "usuario_bd": "app_ti3062_07",
       "zona_disponibilidad": "us-east-1a",
       "justificacion_az": "Se selecciona us-east-1a en la región N. Virginia (us-east-1) por ser la región estándar habilitada en AWS Academy Learner Lab, ofreciendo baja latencia desde Chile continental, compatibilidad total con instancias Ubuntu Server t3.micro/t2.micro y soporte directo para snapshots EBS y migración a Multi-AZ en una fase productiva futura."
-    }
+    },
+    "empresa": "ElquiDrones SpA (Venta, Calibración y Soporte Técnico de Drones — La Serena)",
+    "url_app_aws": "http://54.167.243.205"
   },
   "hitos": [
     {
@@ -218,18 +220,18 @@
     }
   ],
   "problematica": {
-    "contexto": "En áreas operativas y laboratorios TI de una organización educativa/regional, los incidentes de infraestructura, redes y aplicaciones se reportan de manera dispersa por correo electrónico o mensajería informal. Esta falta de centralización impide priorizar incidentes críticos por área, carece de trazabilidad auditable y expone registros operativos cuando se despliegan servicios web sin segmentación de red, sin aislamiento de base de datos ni endurecimiento del sistema operativo.",
+    "contexto": "ElquiDrones SpA es una empresa ficticia dedicada a la venta, ensamblaje, calibración y soporte técnico de drones profesionales y agrícolas en la Región de Coquimbo (La Serena). Actualmente los reportes de fallas de calibración, telemetría, garantías postventa e incidentes de infraestructura se gestionan por mensajes informales y planillas dispersas, lo que impide priorizar incidentes críticos por área, carece de trazabilidad auditable y expone registros operativos cuando se publican servicios web sin segmentación de red, sin aislamiento de base de datos ni endurecimiento del sistema operativo.",
     "actores": [
-      "Administrador de Infraestructura (admin07): gestiona red VPC-07, instancias web-07/bd-07, respaldos cifrados y controles de seguridad.",
-      "Desarrollador de Aplicación (dev07): mantiene y despliega la aplicación Laravel de registro de incidentes y su modelo de datos.",
-      "Auditor de Seguridad (audit07): revisa registros de auditd, cumplimiento de controles NIST, permisos sudoers y resultados de pruebas P1–P8.",
-      "Personal / Usuarios Reportantes: registran incidentes operativos seleccionando área, severidad y descripción técnica desde la web pública."
+      "Administrador de Infraestructura (admin07): gestiona red VPC-07, instancias web-07/bd-07, respaldos cifrados LUKS y controles de seguridad de ElquiDrones SpA.",
+      "Desarrollador / Soporte de Aplicación (dev07): mantiene y despliega el portal Laravel de soporte e incidentes de drones y su modelo relacional.",
+      "Auditor de Seguridad (audit07): revisa registros de auditd, cumplimiento de controles NIST, reglas sudoers y resultados de pruebas P1–P8.",
+      "Vendedores, Técnicos de Drones y Clientes: registran incidentes de ensamblaje, firmware, garantías y telemetría desde el portal web público."
     ],
     "procesos_afectados": [
-      "Registro y clasificación oportuna de incidentes técnicos por área operativa y severidad.",
-      "Resguardo confidencial e íntegro de la base de datos operativa frente a accesos no autorizados desde Internet.",
-      "Continuidad operativa y recuperación ante fallos mediante respaldos cifrados y verificados.",
-      "Auditoría de accesos administrativos y trazabilidad de cambios de configuración en servidores Linux."
+      "Registro, clasificación y seguimiento oportuno de incidentes técnicos de drones (calibración IMU, telemetría, garantías) por área y severidad.",
+      "Resguardo confidencial e íntegro de la base de datos operativa ti3062_07 frente a accesos no autorizados desde Internet.",
+      "Continuidad operativa y recuperación ante fallos mediante respaldos diarios cifrados en LUKS y Snapshots EBS.",
+      "Auditoría de accesos administrativos y trazabilidad de cambios de configuración en servidores Linux de ElquiDrones SpA."
     ],
     "necesidades_criticas": [
       "Aislar completamente el motor de base de datos (bd-07) en una subred privada sin IP pública ni salida a Internet.",
@@ -629,7 +631,7 @@
       "evidencia_titulo": "Sistema Web ti3062-07.pages.dev operativo",
       "evidencia_descripcion": "Panel interactivo con carga automática de /data/proyecto-07.json y exportación de informe técnico PDF.",
       "evidencia_ref": "T-05, T-06 / RF-03, RF-04",
-      "evidencia_imagen": ""
+      "evidencia_imagen": "./data/evidencias/ev-bit04-cloudflare.png"
     },
     {
       "id": "BIT-05",
@@ -643,7 +645,7 @@
       "evidencia_titulo": "Topologia VPC-07 y reglas sg-web-07 / sg-bd-07 en us-east-1a",
       "evidencia_descripcion": "Recursos VPC, tablas de rutas y Security Groups verificados en AWS Academy.",
       "evidencia_ref": "T-07 / SC-7",
-      "evidencia_imagen": ""
+      "evidencia_imagen": "./data/evidencias/ev-bit05-aws-sg.png"
     },
     {
       "id": "BIT-06",
@@ -657,7 +659,7 @@
       "evidencia_titulo": "Aplicacion Laravel operativa en web-07 conectada a ti3062_07 en bd-07",
       "evidencia_descripcion": "Respuesta HTTP/HTTPS 200 OK, SHOW GRANTS sin ALL ni %, e insercion/listado real de incidentes.",
       "evidencia_ref": "T-08, T-10 / RF-01, RF-02, AC-6",
-      "evidencia_imagen": ""
+      "evidencia_imagen": "./data/evidencias/ev-bit06-aws-ec2.png"
     },
     {
       "id": "BIT-07",
@@ -671,7 +673,7 @@
       "evidencia_titulo": "Reglas UFW, sshd_config, sudoers y auditctl -l activos en web-07 y bd-07",
       "evidencia_descripcion": "Verificacion exitosa de accesos por rol, MFA TOTP sincronizado y bloqueo de root/password.",
       "evidencia_ref": "T-09 / AC-6, IA-2(1), AU-2",
-      "evidencia_imagen": ""
+      "evidencia_imagen": "./data/evidencias/ev-bit07-hardening.png"
     },
     {
       "id": "BIT-08",
@@ -685,7 +687,7 @@
       "evidencia_titulo": "Restauracion verificada en /respaldos LUKS y Snapshots EBS en AWS",
       "evidencia_descripcion": "cryptsetup status respaldos_luks activo, RESTORE_TEST=PASSED y snapshots snap-web-07 / snap-bd-07.",
       "evidencia_ref": "T-11 / SC-28, CP-9",
-      "evidencia_imagen": ""
+      "evidencia_imagen": "./data/evidencias/ev-bit08-snapshots.png"
     },
     {
       "id": "BIT-09",
@@ -699,7 +701,7 @@
       "evidencia_titulo": "Matriz completa P1–P8 verificada en web-07 y bd-07",
       "evidencia_descripcion": "8/8 pruebas aprobadas y registradas en /data/proyecto-07.json y sistema Cloudflare Pages.",
       "evidencia_ref": "T-12 / P1–P8",
-      "evidencia_imagen": ""
+      "evidencia_imagen": "./data/evidencias/ev-p1-app.png"
     }
   ],
   "validacion": {
@@ -716,7 +718,7 @@
         "interpretacion": "Validará extremo a extremo la publicación web, integridad referencial y conectividad segura web-07 -> bd-07.",
         "control_nist": "SC-7, AC-6",
         "evidencia_ref": "T-12 / RF-01, RF-02",
-        "evidencia_imagen": ""
+        "evidencia_imagen": "./data/evidencias/ev-p1-app.png"
       },
       {
         "id": "P2",
@@ -730,7 +732,7 @@
         "interpretacion": "Demuestra aislamiento real en subred privada 10.07.2.0/24 y cumplimiento estricto de SC-7.",
         "control_nist": "SC-7",
         "evidencia_ref": "T-12 / RNF-01",
-        "evidencia_imagen": ""
+        "evidencia_imagen": "./data/evidencias/ev-p2-nmap.png"
       },
       {
         "id": "P3",
@@ -744,7 +746,7 @@
         "interpretacion": "Verifica el principio de mínimo privilegio en base de datos y regla sg-bd-07 referenciando a sg-web-07.",
         "control_nist": "AC-6, SC-7",
         "evidencia_ref": "T-10, T-12 / RF-02, RNF-01",
-        "evidencia_imagen": ""
+        "evidencia_imagen": "./data/evidencias/ev-p3-mysql.png"
       },
       {
         "id": "P4",
@@ -758,7 +760,7 @@
         "interpretacion": "Confirma contención de exfiltración de datos y cierre total de la subred privada 10.07.2.0/24.",
         "control_nist": "SC-7",
         "evidencia_ref": "T-07, T-12 / RNF-01",
-        "evidencia_imagen": ""
+        "evidencia_imagen": "./data/evidencias/ev-p4-no-internet.png"
       },
       {
         "id": "P5",
@@ -772,7 +774,7 @@
         "interpretacion": "Valida endurecimiento SSH (PermitRootLogin no, PasswordAuthentication no) en web-07 y bd-07.",
         "control_nist": "IA-2(1), AC-6",
         "evidencia_ref": "T-09 / RNF-02",
-        "evidencia_imagen": ""
+        "evidencia_imagen": "./data/evidencias/ev-p5-ssh-root.png"
       },
       {
         "id": "P6",
@@ -786,7 +788,7 @@
         "interpretacion": "Demuestra cumplimiento operativo de MFA obligatorio para el grupo administracion.",
         "control_nist": "IA-2(1)",
         "evidencia_ref": "T-09 / RNF-02",
-        "evidencia_imagen": ""
+        "evidencia_imagen": "./data/evidencias/ev-p6-ssh-totp.png"
       },
       {
         "id": "P7",
@@ -800,7 +802,7 @@
         "interpretacion": "Confirma separación de privilegios (AC-6) y trazabilidad forense activa (AU-2).",
         "control_nist": "AC-6, AU-2",
         "evidencia_ref": "T-09 / RNF-02, RNF-03",
-        "evidencia_imagen": ""
+        "evidencia_imagen": "./data/evidencias/ev-p7-sudo-auditd.png"
       },
       {
         "id": "P8",
@@ -814,7 +816,7 @@
         "interpretacion": "Evidencia protección efectiva de datos en reposo (SC-28) ante acceso no autorizado al volumen.",
         "control_nist": "SC-28",
         "evidencia_ref": "T-09, T-11 / RNF-03",
-        "evidencia_imagen": ""
+        "evidencia_imagen": "./data/evidencias/ev-p8-luks-restore.png"
       }
     ],
     "hallazgos": [
