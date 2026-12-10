@@ -68,6 +68,18 @@
       }
     }
 
+    function pdfSafe(val) {
+      if (val === null || val === undefined) return '';
+      return String(val)
+        .replace(/≤/g, '<=')
+        .replace(/≥/g, '>=')
+        .replace(/→/g, '->')
+        .replace(/—/g, ' - ')
+        .replace(/–/g, '-')
+        .replace(/•/g, '-')
+        .replace(/·/g, '|');
+    }
+
     function addSectionTitle(num, title) {
       ensureSpace(20);
       doc.setFillColor(...COLORS.blue);
@@ -75,7 +87,7 @@
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(13);
       doc.setTextColor(...COLORS.blue);
-      doc.text(`${num}. ${title}`, margin + 6, y + 1);
+      doc.text(pdfSafe(`${num}. ${title}`), margin + 6, y + 1);
       y += 6;
       doc.setDrawColor(203, 213, 225);
       doc.line(margin, y, pageW - margin, y);
@@ -88,7 +100,7 @@
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(10.5);
       doc.setTextColor(...COLORS.navy);
-      doc.text(text, margin, y);
+      doc.text(pdfSafe(text), margin, y);
       y += 5;
       doc.setTextColor(...COLORS.text);
     }
@@ -96,7 +108,7 @@
     function addParagraph(text, boldPrefix = '') {
       if (!text && !boldPrefix) return;
       doc.setFontSize(9.2);
-      const full = boldPrefix ? `${boldPrefix}: ${text}` : String(text);
+      const full = pdfSafe(boldPrefix ? `${boldPrefix}: ${text}` : String(text));
       const lines = doc.splitTextToSize(full, contentW);
       ensureSpace(lines.length * 4.5 + 3);
       doc.setFont('helvetica', 'normal');
@@ -110,8 +122,8 @@
       doc.autoTable({
         startY: y,
         margin: { left: margin, right: margin },
-        head: [head],
-        body: body,
+        head: [head.map(pdfSafe)],
+        body: body.map(row => row.map(pdfSafe)),
         theme: 'grid',
         styles: {
           font: 'helvetica',
@@ -145,16 +157,16 @@
     doc.setTextColor(148, 163, 184);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(10);
-    doc.text(`${p.institucion || 'INACAP Sede La Serena'} · ${p.asignatura || 'TI3062'}`, margin, 20);
+    doc.text(pdfSafe(`${p.institucion || 'INACAP Sede La Serena'} | ${p.asignatura || 'TI3062'}`), margin, 20);
 
     doc.setTextColor(255, 255, 255);
-    doc.setFontSize(19);
-    const titleLines = doc.splitTextToSize(p.nombre || 'Informe Técnico Evaluación 4', contentW);
+    doc.setFontSize(18);
+    const titleLines = doc.splitTextToSize(pdfSafe(p.nombre || 'Informe Técnico Evaluación 4'), contentW);
     doc.text(titleLines, margin, 32);
 
     doc.setFontSize(10.5);
     doc.setTextColor(125, 211, 252);
-    doc.text(`Evaluación 4 — Proyecto Integrador de Seguridad en Infraestructura Cloud y Redes (NN = ${p.nn || '07'})`, margin, 60);
+    doc.text(pdfSafe(`Evaluación 4 - Proyecto Integrador de Seguridad en Infraestructura Cloud y Redes (NN = ${p.nn || '07'})`), margin, 60);
 
     y = 90;
     const tareas = state.tareas || [];
@@ -171,7 +183,9 @@
         ['Asignatura / Docente', `${p.asignatura || '—'} · ${p.docente || '—'}`],
         ['Sede / Institución', p.institucion || '—'],
         ['Fecha y hora de generación', nowStr],
+        ['Empresa del Caso', p.empresa || 'ElquiDrones SpA'],
         ['URL del Sistema (Cloudflare Pages)', p.url_publicada || '—'],
+        ['URL App del Caso (AWS web-07)', p.url_app_aws || '—'],
         ['URL del Repositorio (GitHub)', p.repositorio || '—'],
         ['Infraestructura AWS', `${inst.vpc || 'VPC-07'} (${inst.cidr_vpc || '10.07.0.0/16'}) · ${inst.web || 'web-07'} · ${inst.bd || 'bd-07'} · BD ${inst.base_datos || 'ti3062_07'}`],
         ['Resumen de Avance Actual', `${pct}% tareas completadas (${comp}/${tareas.length}) · ${pOk}/${pruebas.length} pruebas aprobadas · ${(state.nist?.controles || []).length} controles NIST`]
@@ -446,14 +460,14 @@
       if (i > 1) {
         doc.setFontSize(7.5);
         doc.setTextColor(...COLORS.muted);
-        doc.text(`${p.codigo || 'ti3062-07'} · Informe Técnico Evaluación 4 (${p.institucion || 'INACAP La Serena'})`, margin, 10);
+        doc.text(pdfSafe(`${p.codigo || 'ti3062-07'} | Informe Técnico Evaluación 4 (${p.institucion || 'INACAP La Serena'})`), margin, 10);
         doc.text(`NN = ${p.nn || '07'}`, pageW - margin, 10, { align: 'right' });
         doc.setDrawColor(226, 232, 240);
         doc.line(margin, 12, pageW - margin, 12);
       }
       doc.setFontSize(7.5);
       doc.setTextColor(...COLORS.muted);
-      doc.text(`Generado dinámicamente desde ${p.url_publicada || 'ti3062-07.pages.dev'} · ${nowStr}`, margin, pageH - 8);
+      doc.text(pdfSafe(`Generado dinámicamente desde ${p.url_publicada || 'ti3062-07.pages.dev'} | ${nowStr}`), margin, pageH - 8);
       doc.text(`Página ${i} de ${totalPages}`, pageW - margin, pageH - 8, { align: 'right' });
     }
 
