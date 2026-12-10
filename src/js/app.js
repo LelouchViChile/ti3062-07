@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'ti3062_07_proyecto_state_v3';
+  const STORAGE_KEY = 'ti3062_07_proyecto_state_v4';
   const THEME_KEY = 'ti3062_07_theme';
   const REPO_JSON_URL = './data/proyecto-07.json';
 
@@ -364,9 +364,9 @@
                   <code>${esc(inst.subred_publica)}</code>
                 </div>
                 <div style="font-size:0.84rem;">
-                  <strong>EC2 <code>${esc(inst.web)}</code></strong> (Ubuntu Server)<br/>
-                  App Laravel <code>app-incidentes-07</code><br/>
-                  SG: <code>${esc(inst.sg_web)}</code> (80/443 · SSH IP admin)<br/>
+                  <strong>EC2 <code>${esc(inst.web)}</code></strong> (Ubuntu Server · Privada <code>10.7.1.89</code>)<br/>
+                  Elastic IP fija: <code>${esc(inst.elastic_ip_web || '44.199.135.203')}</code><br/>
+                  App Laravel <code>app-incidentes-07</code> · SG: <code>${esc(inst.sg_web)}</code><br/>
                   <span class="badge badge-success mt-1">Ruta 0.0.0.0/0 → ${esc(inst.igw)}</span>
                 </div>
               </div>
@@ -381,7 +381,7 @@
                   <code>${esc(inst.subred_privada)}</code>
                 </div>
                 <div style="font-size:0.84rem;">
-                  <strong>EC2 <code>${esc(inst.bd)}</code></strong> (Ubuntu Server)<br/>
+                  <strong>EC2 <code>${esc(inst.bd)}</code></strong> (Ubuntu Server · Privada <code>10.7.2.43</code>)<br/>
                   MariaDB <code>${esc(inst.base_datos)}</code> · LUKS <code>/respaldos</code><br/>
                   SG: <code>${esc(inst.sg_bd)}</code> (solo desde <code>${esc(inst.sg_web)}</code>)<br/>
                   <span class="badge badge-warning mt-1">Sin IP pública · Sin Internet</span>

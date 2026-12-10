@@ -186,6 +186,7 @@
         ['Empresa del Caso', p.empresa || 'ElquiDrones SpA'],
         ['URL del Sistema (Cloudflare Pages)', p.url_publicada || '—'],
         ['URL App del Caso (AWS web-07)', p.url_app_aws || '—'],
+        ['Elastic IP Fija (web-07)', inst.elastic_ip_web || '44.199.135.203 (eip-web-07)'],
         ['URL del Repositorio (GitHub)', p.repositorio || '—'],
         ['Infraestructura AWS', `${inst.vpc || 'VPC-07'} (${inst.cidr_vpc || '10.07.0.0/16'}) · ${inst.web || 'web-07'} · ${inst.bd || 'bd-07'} · BD ${inst.base_datos || 'ti3062_07'}`],
         ['Resumen de Avance Actual', `${pct}% tareas completadas (${comp}/${tareas.length}) · ${pOk}/${pruebas.length} pruebas aprobadas · ${(state.nist?.controles || []).length} controles NIST`]
@@ -304,7 +305,7 @@
        ====================================================================== */
     const impl = state.implementacion || {};
     addSectionTitle('5', 'Implementación: Topología, Security Groups, Endurecimiento y Evidencias');
-    addParagraph(`VPC: ${inst.vpc} (${inst.cidr_vpc}) · Subred pública: ${inst.subred_publica} (${inst.web}) · Subred privada: ${inst.subred_privada} (${inst.bd}, sin IP pública ni Internet) · IGW: ${inst.igw} · AZ: ${inst.zona_disponibilidad}.`, 'Topología AWS');
+    addParagraph(`VPC: ${inst.vpc} (${inst.cidr_vpc}) · Subred pública: ${inst.subred_publica} (${inst.web}, Elastic IP fija: ${inst.elastic_ip_web || '44.199.135.203'}, privada: 10.7.1.89) · Subred privada: ${inst.subred_privada} (${inst.bd}, privada: 10.7.2.43, sin IP pública ni Internet) · IGW: ${inst.igw} · AZ: ${inst.zona_disponibilidad}.`, 'Topología AWS');
     addParagraph(inst.justificacion_az, 'Justificación de Zona de Disponibilidad');
 
     addSubTitle('5.1 Reglas Mínimas de Security Groups');
