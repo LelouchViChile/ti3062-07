@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'ti3062_07_proyecto_state_v2';
+  const STORAGE_KEY = 'ti3062_07_proyecto_state_v3';
   const THEME_KEY = 'ti3062_07_theme';
   const REPO_JSON_URL = './data/proyecto-07.json';
 
