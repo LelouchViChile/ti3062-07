@@ -6,7 +6,36 @@
 (function () {
   'use strict';
 
-  window.generateProjectPDF = function generateProjectPDF(state) {
+  async function loadImageAsDataUrl(src) {
+    if (!src) return null;
+    if (src.startsWith('data:image/')) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve({ dataUrl: src, w: img.naturalWidth || 960, h: img.naturalHeight || 540 });
+        img.onerror = () => resolve({ dataUrl: src, w: 960, h: 540 });
+        img.src = src;
+      });
+    }
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        try {
+          const c = document.createElement('canvas');
+          c.width = img.naturalWidth || 960;
+          c.height = img.naturalHeight || 540;
+          c.getContext('2d').drawImage(img, 0, 0);
+          resolve({ dataUrl: c.toDataURL('image/jpeg', 0.86), w: c.width, h: c.height });
+        } catch (e) {
+          resolve(null);
+        }
+      };
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+  }
+
+  window.generateProjectPDF = async function generateProjectPDF(state) {
     if (!window.jspdf || !window.jspdf.jsPDF) {
       throw new Error('jsPDF no disponible');
     }
@@ -301,18 +330,24 @@
     );
 
     // Incrustar imágenes de evidencias de bitácora si existen
-    (state.bitacora || []).forEach(b => {
-      if (b.evidencia_imagen && b.evidencia_imagen.startsWith('data:image/')) {
-        ensureSpace(68);
-        addSubTitle(`Evidencia ${b.id}: ${b.evidencia_titulo} (${b.evidencia_ref})`);
-        try {
-          doc.addImage(b.evidencia_imagen, 'PNG', margin, y, 110, 56, undefined, 'FAST');
-          y += 60;
-        } catch (e) {
-          addParagraph('[Imagen adjunta en formato no compatible con jsPDF]');
+    for (const b of (state.bitacora || [])) {
+      if (b.evidencia_imagen) {
+        const loaded = await loadImageAsDataUrl(b.evidencia_imagen);
+        if (loaded) {
+          const maxW = 148;
+          const imgH = Math.min(72, Math.max(32, (loaded.h / loaded.w) * maxW));
+          ensureSpace(imgH + 14);
+          addSubTitle(`Evidencia ${b.id}: ${b.evidencia_titulo} (${b.evidencia_ref})`);
+          try {
+            const fmt = loaded.dataUrl.includes('image/png') ? 'PNG' : 'JPEG';
+            doc.addImage(loaded.dataUrl, fmt, margin, y, maxW, imgH, undefined, 'FAST');
+            y += imgH + 5;
+          } catch (e) {
+            addParagraph('[Imagen adjunta en formato no compatible con jsPDF]');
+          }
         }
       }
-    });
+    }
 
     /* ======================================================================
        SECCIÓN 6: VALIDACIÓN, PRUEBAS Y HALLAZGOS
@@ -333,18 +368,24 @@
       { 0: { cellWidth: 11 }, 4: { cellWidth: 18 }, 5: { cellWidth: 18 } }
     );
 
-    (val.pruebas || []).forEach(pr => {
-      if (pr.evidencia_imagen && pr.evidencia_imagen.startsWith('data:image/')) {
-        ensureSpace(68);
-        addSubTitle(`Captura Prueba ${pr.id}: ${pr.nombre} (${pr.control_nist})`);
-        try {
-          doc.addImage(pr.evidencia_imagen, 'PNG', margin, y, 110, 56, undefined, 'FAST');
-          y += 60;
-        } catch (e) {
-          addParagraph('[Imagen adjunta en formato no compatible con jsPDF]');
+    for (const pr of (val.pruebas || [])) {
+      if (pr.evidencia_imagen) {
+        const loaded = await loadImageAsDataUrl(pr.evidencia_imagen);
+        if (loaded) {
+          const maxW = 148;
+          const imgH = Math.min(72, Math.max(32, (loaded.h / loaded.w) * maxW));
+          ensureSpace(imgH + 14);
+          addSubTitle(`Captura Prueba ${pr.id}: ${pr.nombre} (${pr.control_nist})`);
+          try {
+            const fmt = loaded.dataUrl.includes('image/png') ? 'PNG' : 'JPEG';
+            doc.addImage(loaded.dataUrl, fmt, margin, y, maxW, imgH, undefined, 'FAST');
+            y += imgH + 5;
+          } catch (e) {
+            addParagraph('[Imagen adjunta en formato no compatible con jsPDF]');
+          }
         }
       }
-    });
+    }
 
     addSubTitle('6.2 Hallazgos Técnicos y Contraste RF/RNF — NIST');
     addTable(

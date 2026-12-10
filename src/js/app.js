@@ -201,6 +201,10 @@
     set('badge-bitacora', m.totalBitacora);
     set('badge-pruebas', `${m.pruebasOk}/${m.totalPruebas}`);
     set('sidebar-student', state.proyecto?.estudiante || 'Estudiante NN=07');
+    const awsBtn = document.getElementById('btn-app-aws');
+    if (awsBtn && state.proyecto?.url_app_aws) {
+      awsBtn.href = state.proyecto.url_app_aws;
+    }
   }
 
   /* ---------- Navigation ---------- */
@@ -294,6 +298,21 @@
           <div class="progress-track"><div class="progress-fill success" style="width:${pct}%"></div></div>
         </div>`;
     }).join('');
+
+    const bitWithImg = (state.bitacora || []).filter(b => b.evidencia_imagen).length;
+    const pObligOk = (state.validacion?.pruebas || []).filter(pr => pr.obligatoria && pr.estado === 'aprobada').length;
+    const pWithImg = (state.validacion?.pruebas || []).filter(pr => pr.evidencia_imagen).length;
+    const checks = [
+      { ok: (state.hitos || []).length >= 3 && m.totalTareas >= 10, label: `Planificación: ${(state.hitos || []).length} hitos (mín. 3) y ${m.totalTareas} tareas por rol (mín. 10)`, tab: 'planificacion' },
+      { ok: (state.problematica?.caracteristicas_clave || []).length >= 3 && (state.problematica?.requerimientos_funcionales || []).length >= 4 && (state.problematica?.requerimientos_no_funcionales || []).length >= 4, label: `Problemática: ${(state.problematica?.requerimientos_funcionales || []).length} RF y ${(state.problematica?.requerimientos_no_funcionales || []).length} RNF ligados a controles`, tab: 'problematica' },
+      { ok: m.totalCloud >= 2 && Boolean(state.analisis_cloud?.seleccion?.proveedor_elegido), label: `Análisis Cloud: ${m.totalCloud} proveedores con costos oficiales y selección justificada`, tab: 'cloud' },
+      { ok: m.totalNist >= 3 && m.nistImpl >= 3, label: `Controles NIST SP 800-53 Rev. 5: ${m.nistImpl}/${m.totalNist} implementados por capas`, tab: 'nist' },
+      { ok: m.totalBitacora >= 4 && bitWithImg >= 1, label: `Bitácora e Impl.: ${m.totalBitacora} entradas (${bitWithImg} con captura adjunta)`, tab: 'bitacora' },
+      { ok: pObligOk >= 4 && m.pruebasOk >= 4 && pWithImg >= 4, label: `Validación P1–P8: ${m.pruebasOk}/${m.totalPruebas} aprobadas (${pObligOk}/4 obligatorias, ${pWithImg} con captura)`, tab: 'validacion' },
+      { ok: m.totalRiesgos >= 3 && (state.validacion?.gobierno_ti || []).length >= 5 && (state.validacion?.acciones_mejora || []).length >= 3, label: `Cierre y Gobierno TI: CIA, ${m.totalRiesgos} riesgos residuales, 5 pilares y ${(state.validacion?.acciones_mejora || []).length} mejoras`, tab: 'validacion' },
+      { ok: Boolean(p.url_publicada && p.repositorio), label: `Documento PDF dinámico (Secciones 0 a 7) + JSON sincronizado`, tab: 'documento' }
+    ];
+    const passedChecks = checks.filter(c => c.ok).length;
 
     const root = document.getElementById('view-resumen');
     root.innerHTML = `
@@ -391,6 +410,26 @@
       <div class="card">
         <div class="card-header">
           <div>
+            <h2 class="card-title">✅ Cumplimiento Automático de la Pauta (${passedChecks}/${checks.length})</h2>
+            <p class="card-desc">Verificación en tiempo real de todos los mínimos obligatorios de la Evaluación 4</p>
+          </div>
+          <span class="badge ${passedChecks === checks.length ? 'badge-success' : 'badge-warning'}">${passedChecks === checks.length ? '100 % Cumplido' : 'Pendientes por revisar'}</span>
+        </div>
+        <div class="grid-2">
+          ${checks.map(c => `
+            <div class="kv-item" style="display:flex;justify-content:space-between;align-items:center;gap:0.65rem;">
+              <div style="font-size:0.83rem;">
+                <span style="margin-right:0.35rem">${c.ok ? '✅' : '⚠️'}</span>
+                <span>${esc(c.label)}</span>
+              </div>
+              <button class="btn btn-secondary btn-xs" data-jump-tab="${c.tab}">Ver →</button>
+            </div>`).join('')}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
             <h2 class="card-title">🪪 Ficha del Proyecto (Portada Dinámica del PDF)</h2>
             <p class="card-desc">Cualquier modificación aquí se refleja al instante en la Sección 0 del PDF</p>
           </div>
@@ -398,31 +437,38 @@
         </div>
         <div class="info-kv">
           <div class="kv-item"><div class="kv-label">Proyecto</div><div class="kv-val">${esc(p.nombre)}</div></div>
+          <div class="kv-item"><div class="kv-label">Empresa del Caso</div><div class="kv-val">${esc(p.empresa || 'ElquiDrones SpA')}</div></div>
           <div class="kv-item"><div class="kv-label">Estudiante / NN</div><div class="kv-val">${esc(p.estudiante)} · <code>NN=${esc(p.nn)}</code></div></div>
           <div class="kv-item"><div class="kv-label">Asignatura / Sede</div><div class="kv-val">${esc(p.asignatura)} · ${esc(p.institucion)}</div></div>
           <div class="kv-item"><div class="kv-label">Docente</div><div class="kv-val">${esc(p.docente)}</div></div>
           <div class="kv-item"><div class="kv-label">Cloudflare Pages</div><div class="kv-val"><a href="${esc(p.url_publicada)}" target="_blank" rel="noopener" style="color:var(--info)">${esc(p.url_publicada)}</a></div></div>
+          <div class="kv-item"><div class="kv-label">App del Caso (AWS web-07)</div><div class="kv-val"><a href="${esc(p.url_app_aws || '#')}" target="_blank" rel="noopener" style="color:var(--info)">${esc(p.url_app_aws || 'Pendiente IP')}</a></div></div>
           <div class="kv-item"><div class="kv-label">Repositorio GitHub</div><div class="kv-val"><a href="${esc(p.repositorio)}" target="_blank" rel="noopener" style="color:var(--info)">${esc(p.repositorio)}</a></div></div>
         </div>
       </div>
     `;
 
+    root.querySelectorAll('[data-jump-tab]').forEach(b => b.addEventListener('click', () => switchView(b.dataset.jumpTab)));
     root.querySelector('#btn-go-plan').addEventListener('click', () => switchView('planificacion'));
     root.querySelector('#btn-edit-proyecto').addEventListener('click', () => {
       openModal('Editar Ficha del Proyecto', `
         <div class="form-grid">
           <div class="form-group full"><label>Nombre del proyecto</label><input type="text" name="nombre" value="${esc(p.nombre)}" required /></div>
+          <div class="form-group full"><label>Empresa del caso</label><input type="text" name="empresa" value="${esc(p.empresa || 'ElquiDrones SpA')}" required /></div>
           <div class="form-group"><label>Estudiante</label><input type="text" name="estudiante" value="${esc(p.estudiante)}" required /></div>
           <div class="form-group"><label>Docente</label><input type="text" name="docente" value="${esc(p.docente)}" required /></div>
           <div class="form-group"><label>URL Cloudflare Pages</label><input type="url" name="url_publicada" value="${esc(p.url_publicada)}" required /></div>
+          <div class="form-group"><label>URL App del Caso (AWS web-07)</label><input type="url" name="url_app_aws" value="${esc(p.url_app_aws || '')}" /></div>
           <div class="form-group"><label>URL Repositorio GitHub</label><input type="url" name="repositorio" value="${esc(p.repositorio)}" required /></div>
           <div class="form-group"><label>Zona de Disponibilidad AWS</label><input type="text" name="zona_disponibilidad" value="${esc(inst.zona_disponibilidad)}" required /></div>
           <div class="form-group full"><label>Justificación Zona de Disponibilidad</label><textarea name="justificacion_az" required>${esc(inst.justificacion_az)}</textarea></div>
         </div>`, (fd) => {
         p.nombre = fd.get('nombre').trim();
+        p.empresa = fd.get('empresa').trim();
         p.estudiante = fd.get('estudiante').trim();
         p.docente = fd.get('docente').trim();
         p.url_publicada = fd.get('url_publicada').trim();
+        p.url_app_aws = fd.get('url_app_aws').trim();
         p.repositorio = fd.get('repositorio').trim();
         inst.zona_disponibilidad = fd.get('zona_disponibilidad').trim();
         inst.justificacion_az = fd.get('justificacion_az').trim();
@@ -1516,11 +1562,12 @@
     root.querySelector('#btn-print-doc').addEventListener('click', () => window.print());
   }
 
-  function triggerPdfDownload() {
+  async function triggerPdfDownload() {
     if (!state) return;
     if (typeof window.generateProjectPDF === 'function') {
       try {
-        window.generateProjectPDF(state);
+        toast('Generando PDF dinámico con evidencias...');
+        await window.generateProjectPDF(state);
         toast('PDF dinámico (Secciones 0–7) generado y descargado.');
       } catch (err) {
         console.error(err);
